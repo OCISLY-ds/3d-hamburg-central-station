@@ -30,7 +30,7 @@ const de={
  Forward:'Vorwärts',Left:'Links',Back:'Rückwärts',Right:'Rechts',
  'Drag to walk':'Zum Gehen ziehen','Align to grid north':'Nach Gitternord ausrichten',Facing:'Blickrichtung',NE:'NO',E:'O',SE:'SO',
  Fly:'Flug',View:'Ansicht','Switch to View (F)':'Zur Ansicht wechseln (F)','Switch to Fly (F)':'Zum Flug wechseln (F)',
- 'Street level':'Straßenebene','Reset view':'Ansicht zurücksetzen','Zoom in':'Vergrößern','Zoom out':'Verkleinern','Map tools':'Kartenwerkzeuge',
+ 'Street level':'Straßenebene','Reset view':'Ansicht zurücksetzen','Zoom in':'Vergrößern','Zoom out':'Verkleinern','Map tools':'Kartenwerkzeuge',Fullscreen:'Vollbild',
  'Drag to fly':'Zum Fliegen ziehen',Ascend:'Aufsteigen',Descend:'Absteigen',
  'About this model':'Über das Modell',
  'No guarantee of 100% accuracy.':'Keine Garantie auf 100%ige Korrektheit.',Imprint:'Impressum',

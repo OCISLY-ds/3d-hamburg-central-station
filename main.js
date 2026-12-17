@@ -352,6 +352,18 @@ function foldTools(folded){
 }
 try{if(localStorage.getItem('hbf.tools')==='folded')foldTools(true)}catch{}
 toolsTab.addEventListener('click',()=>foldTools(!tools.classList.contains('folded')))
+// Fullscreen where the browser allows it for the page (not iPhone Safari).
+const fullscreen=document.getElementById('fullscreen'),root=document.documentElement
+const fullscreenElement=()=>document.fullscreenElement??document.webkitFullscreenElement
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
+ fullscreen.hidden=false
+ fullscreen.addEventListener('click',()=>{
+   if(fullscreenElement())(document.exitFullscreen??document.webkitExitFullscreen).call(document)
+   else (root.requestFullscreen??root.webkitRequestFullscreen).call(root,{navigationUI:'hide'})?.catch?.(()=>{})
+ })
+ for(const type of ['fullscreenchange','webkitfullscreenchange'])
+   document.addEventListener(type,()=>fullscreen.setAttribute('aria-pressed',String(!!fullscreenElement())))
+}
 localize()
 resize();followLink()
 welcome(()=>{
