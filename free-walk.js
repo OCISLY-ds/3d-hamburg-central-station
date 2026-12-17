@@ -1,3 +1,4 @@
+import {movement} from './motion.js'
 import {t} from './language.js'
 import {thumbstick} from './thumbstick.js'
 import {hallAngle} from './wandelhalle-plan.js'
@@ -52,13 +53,14 @@ export const streetViews={
  neClock:{title:'Clock tower',x:62.6,z:-153.2,yaw:3.076,pitch:.312,fov:59},
  neBikes:{title:'Bicycle stands',x:94,z:-150.1,yaw:2.014,pitch:.146,fov:42}
 }
-export function freeWalk(draw,exit,resume){
+export function freeWalk(draw,motion,exit,resume){
  const feet=new Vector3(),eye=new Vector3(),spawn=$('#spawn'),keysDown=new Set(),touch=new Map()
  const pads=[...document.querySelectorAll('[data-move]')]
  const choices=$('#liftChoices'),sprint=$('#sprint')
  const stick=thumbstick($('#walkStick'),wake)
  sprint.onclick=()=>sprint.setAttribute('aria-pressed',sprint.getAttribute('aria-pressed')!=='true')
- let active=false,nav,worksVisible,yaw,pitch,frame,last,ride,cabin
+ const walking=movement(),taps=new Set()
+ let active=false,nav,worksVisible,yaw,pitch,ride,cabin
  for(const [id,title] of Object.entries(paths.places))spawn.add(new Option(title,id))
  for(const [id,v] of Object.entries(streetViews))spawn.add(new Option((id.startsWith('ne')?'Hachmannplatz':id.startsWith('north')?'North side':id.startsWith('nw')?'Northwest':id.startsWith('west')?'Steintorwall':id.startsWith('wall')?'Steintordamm':id.startsWith('se')?'Southeast':'Kirchenallee')+' · '+v.title,id))
  function updateLift(){
@@ -73,7 +75,7 @@ export function freeWalk(draw,exit,resume){
      btn.textContent=t('Lift')+' '+(level>feet.y?'↑ ':'↓ ')+t(levelNames.get(level))
      btn.onclick=()=>{
        feet.x=here.x;feet.z=here.z
-       ride=level;updateLift();wake()
+       walking.reset();ride=level;updateLift();wake()
      }
      choices.append(btn)
    }
@@ -86,7 +88,7 @@ export function freeWalk(draw,exit,resume){
  }
  function look(x,y){
    yaw+=x;pitch=MathUtils.clamp(pitch+y,-1.42,1.42)
-   draw()
+   motion.request()
  }
  function move(forward,right){
    const s=Math.sin(yaw),c=Math.cos(yaw)
@@ -94,30 +96,26 @@ export function freeWalk(draw,exit,resume){
    updateLift()
  }
  function pressed(k){return Number(keysDown.has(k)||[...touch.values()].includes(k))}
- function tick(t){
-   frame=null
-   if(!active)return
-   const dt=Math.max(0,Math.min(.13,(t-last)/1000))
-   last=t
+ function tick(dt){
+   dt=Math.min(.13,dt)
    if(ride!=null){
      const dist=ride-feet.y
      if(Math.abs(dist)<=dt*1.9){feet.y=ride;ride=null;updateLift()}
      else feet.y+=Math.sign(dist)*dt*1.9
    }else{
+     if(dt>0)taps.clear()
      const forward=pressed('w')-pressed('s')+stick.forward,right=pressed('d')-pressed('a')+stick.right
-     yaw+=(pressed('q')-pressed('e'))*dt*1.9
      const sprinting=pressed('shift')||sprint.getAttribute('aria-pressed')==='true'
-     const speed=dt*(sprinting?8:2.4)/Math.max(1,Math.hypot(forward,right))
-     if(forward||right)move(speed*forward,speed*right)
+     const speed=(sprinting?8:2.4)/Math.max(1,Math.hypot(forward,right))
+     const delta=walking.step(dt,right*speed,(pressed('q')-pressed('e'))*1.9,forward*speed)
+     yaw+=delta.y
+     if(delta.x||delta.z)move(delta.z,delta.x)
    }
-   draw()
-   if(ride!=null||stick.forward||stick.right||touch.size||[...keysDown].some(k=>k!=='shift'))frame=requestAnimationFrame(tick)
+   return ride!=null||walking.moving||stick.forward||stick.right||touch.size||[...keysDown].some(k=>k!=='shift')
  }
- function wake(){
-   if(frame==null){last=performance.now();frame=requestAnimationFrame(tick)}
- }
+ function wake(){motion.animate(tick)}
  function release(){
-   keysDown.clear();touch.clear();stick.reset()
+   keysDown.clear();touch.clear();stick.reset();taps.clear();walking.reset()
    for(const pad of pads)pad.classList.remove('down')
  }
  window.addEventListener('blur',release)
@@ -127,7 +125,7 @@ export function freeWalk(draw,exit,resume){
    if(k==='q'||k==='e')look(k==='q'?.05:-.05,0)
    else if(k!=='shift'){
      move(k==='w'?.15:k==='s'?-.15:0,k==='d'?.15:k==='a'?-.15:0)
-     draw()
+     motion.request()
    }
  }
  function key(e){
@@ -137,21 +135,27 @@ export function freeWalk(draw,exit,resume){
    const k=e.key.toLowerCase(),button=keys[k]||k
    if(!['w','a','s','d','q','e','shift'].includes(button))return
    e.preventDefault()
-   if(!keysDown.has(button))nudge(button)
+   // Keep the small keyboard nudge for taps shorter than a frame only.
+   if(!keysDown.has(button)&&ride==null)taps.add(button)
    keysDown.add(button);wake()
  }
  window.addEventListener('keyup',e=>{
    const k=e.key.toLowerCase()
-   keysDown.delete(keys[k]||k)
+   const button=keys[k]||k
+   if(taps.delete(button))nudge(button)
+   keysDown.delete(button)
  })
  for(const pad of pads){
    pad.onpointerdown=e=>{
      e.preventDefault();pad.setPointerCapture(e.pointerId)
      pad.classList.add('down')
-     nudge(pad.dataset.move)
+     if(ride==null)taps.add(pad.dataset.move)
      touch.set(e.pointerId,pad.dataset.move);wake()
    }
-   pad.onlostpointercapture=e=>{touch.delete(e.pointerId);pad.classList.remove('down')}
+   pad.onlostpointercapture=e=>{
+     touch.delete(e.pointerId);pad.classList.remove('down')
+     if(taps.delete(pad.dataset.move))nudge(pad.dataset.move)
+   }
    pad.oncontextmenu=e=>e.preventDefault()
    pad.onclick=e=>{
      if(e.detail===0)nudge(pad.dataset.move)
@@ -197,13 +201,13 @@ export function freeWalk(draw,exit,resume){
  function stop(){
    sprint.setAttribute('aria-pressed',false)
    release();active=false;ride=cabin=null
-   cancelAnimationFrame(frame);frame=null
+   motion.stop(tick)
    choices.replaceChildren()
    $('#roam').hidden=true
  }
  function scroll(delta){
    if(ride!=null)return
-   move(MathUtils.clamp(delta*.012,-2,2),0);draw()
+   move(MathUtils.clamp(delta*.012,-2,2),0);motion.request()
  }
  return {get active(){return active},start,stop,key,pose,scroll,look}
 }

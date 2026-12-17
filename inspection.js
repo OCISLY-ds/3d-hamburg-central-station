@@ -1,3 +1,4 @@
+import {movement} from './motion.js'
 import {t} from './language.js'
 import {thumbstick} from './thumbstick.js'
 import * as T from 'three'
@@ -5,7 +6,7 @@ import {frame} from './lod3-frame.js'
 
 // Keep the ortho camera for measured views. Match the scale on the
 // orbit target plane when changing projections.
-export function inspection(orbit,controls,canvas,draw,model){
+export function inspection(orbit,controls,canvas,draw,model,motion){
  const $=id=>document.getElementById(id)
  const fly=$('fly'),compass=$('compass'),needle=$('needle'),bearing=$('bearing')
  const camera=new T.PerspectiveCamera(56,1,.045,4200)
@@ -14,10 +15,12 @@ export function inspection(orbit,controls,canvas,draw,model){
  const keys=new Set(),pads=new Map(),touch=new Map()
  const stick=thumbstick($('flightStick'),wake)
  let preferFlight=true
- let active=false,drag,raf=0,last=0,depth=1,available=false
+ const flight=movement()
+ let active=false,drag,depth=1,available=false
  const clamp=T.MathUtils.clamp
  const lens=Math.tan(T.MathUtils.degToRad(camera.fov/2))
  function match(){
+   flight.reset()
    depth=orbit.top/(orbit.zoom*lens)
    camera.quaternion.copy(orbit.quaternion)
    camera.position.copy(controls.target).addScaledVector(camera.getWorldDirection(forward),-depth)
@@ -30,7 +33,7 @@ export function inspection(orbit,controls,canvas,draw,model){
  function release(){
    stick.reset()
    keys.clear();pads.clear();touch.clear();drag=null
-   cancelAnimationFrame(raf);raf=0
+   motion.stop(tick);flight.reset()
  }
  function toggle(enabled,restore=true){
    if(active===enabled)return
@@ -109,27 +112,19 @@ export function inspection(orbit,controls,canvas,draw,model){
  function speed(){return clamp(depth*.55,9,100)}
  function dolly(f){
    move(0,0,Math.sign(f)*Math.max(1,depth)*(1-Math.exp(-Math.abs(f))))
-   draw()
+   motion.request()
  }
- function tick(time){
-   raf=0
-   if(!active)return
+ function tick(dt){
    const held=new Set([...keys,...pads.values()])
    const axis=(a,b)=>Number(held.has(a))-Number(held.has(b))
    const x=axis('d','a')+stick.right,y=axis('e','q'),z=axis('w','s')+stick.forward
-   const dt=clamp((time-last)/1000,0,.08)
-   last=time
-   if(!x&&!y&&!z)return
-   const step=dt*speed()*(held.has('shift')?3:1)/Math.max(1,Math.hypot(x,y,z))
-   move(x*step,y*step,z*step)
-   draw()
-   raf=requestAnimationFrame(tick)
+   const scale=(held.has('shift')?3:1)/Math.max(1,Math.hypot(x,y,z))
+   const delta=flight.step(Math.min(dt,.08),x*scale,y*scale,z*scale)
+   const rate=speed()
+   move(delta.x*rate,delta.y*rate,delta.z*rate)
+   return x||y||z||flight.moving
  }
- function wake(){
-   if(raf)return
-   last=performance.now()
-   raf=requestAnimationFrame(tick)
- }
+ function wake(){motion.animate(tick)}
  const aliases={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d'}
  const key=e=>aliases[e.key.toLowerCase()]||e.key.toLowerCase()
  window.addEventListener('keydown',e=>{
@@ -183,7 +178,7 @@ export function inspection(orbit,controls,canvas,draw,model){
      camera.rotation.y-=dx*.004
      camera.rotation.x=clamp(camera.rotation.x-dy*.004,-1.565,1.565)
    }
-   draw()
+   motion.request()
  })
  canvas.addEventListener('contextmenu',e=>{if(active)e.preventDefault()})
  canvas.addEventListener('wheel',e=>{

@@ -11,7 +11,7 @@ try{
  // Inspect the actual rendered pose, including projection, only in this test.
  await page.route(/\/main\.js(\?|$)/,async route=>{
    const response=await route.fetch()
-   await route.fulfill({response,body:await response.text()+'\nwindow.renderTest={inspect,draw,canvas:renderer.domElement}\nwindow.readCamera=()=>[...inspect.current.matrixWorld.elements,...inspect.current.projectionMatrix.elements]\n'})
+   await route.fulfill({response,body:await response.text()+'\nwindow.renderTest={inspect,draw,renderer,canvas:renderer.domElement}\nwindow.readCamera=()=>[...inspect.current.matrixWorld.elements,...inspect.current.projectionMatrix.elements]\n'})
  })
  const pose=()=>page.evaluate(()=>window.readCamera())
  const shot=async name=>page.screenshot({path:'/tmp/camera-'+name+'.jpg',quality:90})
@@ -84,7 +84,22 @@ try{
    await page.keyboard.down(key);await page.waitForTimeout(240);await page.keyboard.up(key)
    assert.notDeepEqual(await pose(),start,key)
  }
+ // Wheel bursts and held keys must share the same animation frame.
+ const renders=await page.evaluate(async()=>{
+   const {canvas,renderer}=window.renderTest
+   const frame=renderer.info.render.frame
+   document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true}))
+   for(let i=0;i<4;i++)canvas.dispatchEvent(new WheelEvent('wheel',{deltaY:-2,cancelable:true}))
+   await new Promise(requestAnimationFrame)
+   document.body.dispatchEvent(new KeyboardEvent('keyup',{key:'a',bubbles:true}))
+   return renderer.info.render.frame-frame
+ })
+ assert.equal(renders,1)
+ // Allow the short braking phase to finish, then check for drift.
+ await page.waitForTimeout(180)
  const next=await pose()
+ await page.waitForTimeout(100)
+ assert.deepEqual(await pose(),next)
  for(const mode of ['Cutaway','Platforms','Exterior']){
    await view(mode)
    assert.deepEqual(await pose(),next)
@@ -116,13 +131,14 @@ try{
  assert.deepEqual(errors,[])
 
  // Use independent touch pointers for steering and looking around.
- const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+ const p=await browser.newPage({viewport:{width:390,height:800},deviceScaleFactor:2,hasTouch:true,isMobile:true})
  await p.route(/\/main\.js(\?|$)/,async route=>{
   const response=await route.fetch()
   await route.fulfill({response,body:await response.text()+'\nwindow.pose=()=>inspect.current.matrixWorld.elements.slice()\n'})
  })
  await p.goto('http://localhost:5173/#exterior/northside')
  await p.waitForSelector('#flightStick')
+ assert.deepEqual(await p.locator('body>canvas').evaluate(c=>[c.width,c.height]),[780,1600])
  const mobilePose=()=>p.evaluate(()=>window.pose())
  const c=await p.context().newCDPSession(p)
  const touch=(type,...points)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([x,y],id)=>({x,y,id}))})

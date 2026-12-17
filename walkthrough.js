@@ -58,11 +58,11 @@ function guide(path){
  mesh.frustumCulled=false
  return mesh
 }
-export function walkthrough(renderer,exit){
+export function walkthrough(renderer,motion,exit){
  const camera=new T.PerspectiveCamera(67,1,.045,600)
  const canvas=renderer.domElement,slider=$('#distance'),play=$('#play')
- let world,path,ribbon,playing=false,frame=0,last=0,d=0,yaw=0,pitch=0,drag
- const free=freeWalk(draw,exit,()=>{
+ let world,path,ribbon,playing=false,d=0,yaw=0,pitch=0,drag
+ const free=freeWalk(draw,motion,exit,()=>{
    free.stop();drag=null
    ribbon.visible=true
    $('#journey').hidden=false
@@ -155,30 +155,27 @@ export function walkthrough(renderer,exit){
  }
  function pause(){
    playing=false
-   cancelAnimationFrame(frame)
+   motion.stop(tick)
  }
- function tick(t){
-   if(!playing)return
-   const elapsed=Math.min(.18,(t-last)/1000)
-   last=t
+ function tick(dt){
+   const elapsed=Math.min(.18,dt)
    const type=path.segment(d).type
    const speed=({stairs:.72,fixed:.72,escalator:.58,lift:1.3})[type]||1.4
    d=Math.min(path.length,d+elapsed*speed*Number($('#speed').value))
    if(d===path.length)pause()
-   draw()
-   if(playing)frame=requestAnimationFrame(tick)
+   return playing
  }
  function toggle(){
    if(playing)pause()
    else{
      if(d>=path.length-.001)d=0
      yaw=pitch=0
-     playing=true;last=performance.now();frame=requestAnimationFrame(tick)
+     playing=true;motion.animate(tick)
    }
    draw()
  }
- function seek(distance){
-   pause();d=T.MathUtils.clamp(distance,0,path.length);yaw=pitch=0;draw()
+ function seek(distance,render=draw){
+   pause();d=T.MathUtils.clamp(distance,0,path.length);yaw=pitch=0;render()
  }
  slider.oninput=()=>seek(Number(slider.value))
  play.onclick=toggle
@@ -188,7 +185,7 @@ export function walkthrough(renderer,exit){
  $('#exitWalk').onclick=exit
  canvas.addEventListener('pointerdown',e=>{
    if(!path&&!free.active)return
-   pause();drag=[e.clientX,e.clientY,e.pointerId];canvas.setPointerCapture(e.pointerId);draw()
+   pause();drag=[e.clientX,e.clientY,e.pointerId];canvas.setPointerCapture(e.pointerId);motion.request()
  })
  canvas.addEventListener('lostpointercapture',e=>{if(drag?.[2]===e.pointerId)drag=null})
  canvas.addEventListener('pointermove',e=>{
@@ -196,12 +193,12 @@ export function walkthrough(renderer,exit){
    const dx=(drag[0]-e.clientX)*.004,dy=(drag[1]-e.clientY)*.004
    drag=[e.clientX,e.clientY,e.pointerId]
    if(free.active)return free.look(dx,dy)
-   yaw+=dx;pitch+=dy;draw()
+   yaw+=dx;pitch+=dy;motion.request()
  })
  canvas.addEventListener('wheel',e=>{
    if(free.active){e.preventDefault();free.scroll(e.deltaY);return}
    if(!path)return
-   e.preventDefault();seek(d+T.MathUtils.clamp(e.deltaY*.016,-4,4))
+   e.preventDefault();seek(d+T.MathUtils.clamp(e.deltaY*.016,-4,4),motion.request)
  },{passive:false})
  window.addEventListener('keydown',e=>{
    if(free.active)return free.key(e)

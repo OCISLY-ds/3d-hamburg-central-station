@@ -3,6 +3,7 @@ import {platformFor} from './platform-plan.js'
 import {welcome} from './welcome.js'
 import {localize,t} from './language.js'
 import {sunset} from './sunset.js'
+import {motionFrames} from './motion.js'
 import {inspection} from './inspection.js'
 import {cityView} from './lod3.js'
 import {streetViews} from './free-walk.js'
@@ -48,11 +49,12 @@ let focus=0
 let view='Cutaway',selected=0
 const buttons=new Map()
 let returnView='Transfers'
-const walk=walkthrough(renderer,()=>setView(returnView))
+const motion=motionFrames(renderer,draw)
+const walk=walkthrough(renderer,motion,()=>setView(returnView))
 // Production builds leave out the CityGML view (see vite.config.js).
 const citygml=import.meta.env.CITYGML!==false
 const city=citygml?cityView(scene,model,camera,controls,renderer,draw):{show(){},fit(){},labels(){}}
-const inspect=inspection(camera,controls,renderer.domElement,draw,model)
+const inspect=inspection(camera,controls,renderer.domElement,draw,model,motion)
 const linePins=transitLabels(explore)
 // Exterior camera framing, deep links and walking entry points.
 const exteriorViews={
@@ -174,7 +176,7 @@ function draw(){
    pin.hidden=false
  }
 }
-controls.addEventListener('change',draw)
+controls.addEventListener('change',motion.request)
 function setView(mode,keepPose=false,opening=false){
  if(view==='Walk'){
    walk.stop()
@@ -285,7 +287,7 @@ function setView(mode,keepPose=false,opening=false){
 function resize(){
  inspect.resize()
  const w=innerWidth,h=innerHeight
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h)
+ motion.resize(w,h)
  const scale=Math.min(w/308,Math.max(h*.58,h-202)/195)
  camera.left=-w/2/scale;camera.right=-camera.left
  camera.top=h/2/scale;camera.bottom=-camera.top
