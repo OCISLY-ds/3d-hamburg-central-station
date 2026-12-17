@@ -1,0 +1,24 @@
+{
+  "name": "hamburg-hbf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:full": "vite build --mode full",
+    "lod3": "node scripts/build-lod3.mjs",
+    "terrain": "node scripts/build-terrain.mjs",
+    "register": "node tools/photo-register/serve.mjs"
+  },
+  "dependencies": {
+    "polygon-clipping": "^0.15.7",
+    "three": "^0.184.0",
+    "vite": "^7.3.6"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.2"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

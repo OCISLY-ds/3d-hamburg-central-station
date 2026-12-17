@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hamburg Hbf · Flat façade</title>
+  <defs>
+    <clipPath id="glass"><path d="M19 47V35a13 11.5 0 0 1 26 0v12Z"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#143563"/>
+  <!-- train hall gable: stone frame + glazing -->
+  <path d="M14 47V34a18 16 0 0 1 36 0v13Z" fill="#8b6b58"/>
+  <path d="M19 47V35a13 11.5 0 0 1 26 0v12Z" fill="#7cc4f2"/>
+  <g clip-path="url(#glass)" stroke="#143563" stroke-width="1.7">
+    <path d="M25.5 20v30M32 20v30M38.5 20v30M16 34h32M16 41h32"/>
+    <path d="M22 47 30 23" stroke="#b8e2fb" stroke-width="2.4"/>
+  </g>
+  <!-- clock towers -->
+  <g fill="#e0b97e">
+    <rect x="4" y="21" width="12" height="29"/>
+    <rect x="48" y="21" width="12" height="29"/>
+  </g>
+  <g fill="#3b2c33">
+    <path d="M2.5 21.5h15l-3.5-6h-8Z"/>
+    <path d="M46.5 21.5h15l-3.5-6h-8Z"/>
+    <path d="M8 15.5v-5h4v5ZM9.2 10.5 10 6l.8 4.5Z"/>
+    <path d="M52 15.5v-5h4v5ZM53.2 10.5 54 6l.8 4.5Z"/>
+    <path d="M8 44v-5a2 2 0 0 1 4 0v5ZM52 44v-5a2 2 0 0 1 4 0v5Z"/>
+  </g>
+  <g fill="#fff6e2">
+    <circle cx="10" cy="28.5" r="3.6"/>
+    <circle cx="54" cy="28.5" r="3.6"/>
+  </g>
+  <g stroke="#143563" stroke-width="1.1" stroke-linecap="round" fill="none">
+    <path d="M10 26.3v2.2l1.6 1.1M54 26.3v2.2l1.6 1.1"/>
+  </g>
+  <!-- concourse base with doorways -->
+  <rect x="3" y="47" width="58" height="9" fill="#c99d63"/>
+  <rect x="3" y="47" width="58" height="1.6" fill="#a97f4b"/>
+  <g fill="#143563">
+    <path d="M22 56v-3.5a2 2 0 0 1 4 0V56ZM30 56v-3.5a2 2 0 0 1 4 0V56ZM38 56v-3.5a2 2 0 0 1 4 0V56Z"/>
+  </g>
+</svg>

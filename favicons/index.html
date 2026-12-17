@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="out/flat-brand/flat-brand.svg" type="image/svg+xml">
+<title>Hamburg Hbf · Favicon options</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:40px clamp(16px,4vw,56px);font:14px/1.45 Arial,sans-serif;color:#142941;background:#eef3f7}
+h1{font-size:26px;letter-spacing:-.5px;margin:0 0 4px}
+header p{margin:0 0 28px;color:#51677b;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+article{background:#fff;border-radius:16px;box-shadow:0 1px 3px #29486017,0 4px 20px #29486012;overflow:hidden}
+.hero{display:grid;place-items:center;height:190px;background:repeating-conic-gradient(#f3f6f9 0 25%,#fff 0 50%) 0 0/16px 16px}
+.hero img{width:144px;height:144px}
+.body{padding:16px 18px 18px}
+h2{font-size:16px;margin:0}
+.kind{font:bold 10px Arial;letter-spacing:1.6px;text-transform:uppercase;color:#185bf1}
+.note{color:#51677b;margin:6px 0 14px;font-size:13px}
+.sizes{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}
+.sizes figure{margin:0;text-align:center;font-size:10px;color:#7a8b9c}
+.sizes img{display:block;margin:0 auto 4px}
+.tabs{display:grid;gap:6px}
+.tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px 9px 0 0;font-size:12px;white-space:nowrap;overflow:hidden}
+.tab.light{background:#fff;border:1px solid #d6dee6;border-bottom:0;color:#1f2a36}
+.tab.dark{background:#2b2f36;color:#e8ecf1}
+.tab img{width:16px;height:16px;flex:none}
+.pixel img{image-rendering:pixelated}
+.files{margin-top:12px;font-size:12px}
+.files a{color:#185bf1;margin-right:10px}
+</style></head>
+<body>
+<header>
+ <h1>Hamburg Hbf favicons</h1>
+ <p>Nine takes on the station: the glazed gable of the train hall, the clock towers and the arcaded concourse. Each is shown large, at real favicon sizes, and in a light and dark browser tab. Rebuild with <code>node favicons/build.mjs</code>.</p>
+</header>
+<main class="grid" id="grid"></main>
+<script>
+const variants = [
+ ['flat-brand','Flat design','Brand badge','Fan-light gable in the explorer’s blue, the same badge style as the app header. Holds up best at 16 px.'],
+ ['flat-facade','Flat art','Façade','Both clock towers, the stone-framed gable and the concourse, on navy.'],
+ ['flat-clocktower','Flat art','Clock tower','One tower up close: hip roof, lantern and clock face.'],
+ ['flat-hamburg-red','Flat design','Hamburg red','Two-colour silhouette in Hamburg red, glazing bars cut out.'],
+ ['line-adaptive','Flat design','Line','Monoline arch in the app’s icon style. The SVG switches to a light stroke in dark mode; its PNG and ICO stay navy, so pair it with a light fallback.'],
+ ['pixel-logo-48','Pixel art','App logo 48×48','The header logo: Pixel Day redrawn at 48 × 48 with clocks, lanterns, stonework and glass reflections.'],
+ ['pixel-gable-16','Pixel art','Gable 16×16','Hand-placed 16 × 16 pixels: gable glazing over three doorways. Transparent background.'],
+ ['pixel-day-32','Pixel art','Day 32×32','Towers with clocks, the glass hall and the concourse under a pale sky.'],
+ ['pixel-night-32','Pixel art','Night 32×32','The same scene after dark, with the hall lit from inside.'],
+];
+const grid = document.getElementById('grid');
+// what the adaptive SVG draws in a dark browser (its PNG/ICO fallbacks stay navy)
+const lineDark = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e6eefb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5V12a8 7.5 0 0 1 16 0v8.5"/><path d="M9 20.5V6.2M15 20.5V6.2M4 14.5h16"/><path d="M1.8 20.5h20.4"/></svg>');
+for (const [id, kind, name, note] of variants) {
+  const p = `out/${id}/${id}`, px = id.startsWith('pixel');
+  grid.insertAdjacentHTML('beforeend', `<article class="${px ? 'pixel' : ''}">
+   <div class="hero"><img src="${p}-512.png" alt="${name} favicon"></div>
+   <div class="body">
+    <div class="kind">${kind}</div><h2>${name}</h2><p class="note">${note}</p>
+    <div class="sizes">${[16,32,48,64].map(s => `<figure><img src="${p}-${s}.png" width="${s}" height="${s}" alt="">${s}</figure>`).join('')}</div>
+    <div class="tabs">
+     <div class="tab light"><img src="${p}-32.png" alt="">Hamburg Hbf · Station Explorer</div>
+     <div class="tab dark"><img src="${id === 'line-adaptive' ? lineDark : p + '-32.png'}" alt="">Hamburg Hbf · Station Explorer</div>
+    </div>
+    <div class="files"><a href="${p}.svg">SVG</a><a href="out/${id}/favicon.ico">ICO</a><a href="${p}-180.png">180 PNG</a><a href="${p}-512.png">512 PNG</a></div>
+   </div></article>`);
+}
+</script>
+</body></html>

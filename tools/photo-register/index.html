@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><title>Photo registration · Hamburg Hbf</title><base href="/"><link rel="stylesheet" href="/tools/photo-register/register.css"></head>
+<body>
+<header>
+ <div class="brand"><img class="logo" src="/logo.svg" width="48" height="48" alt=""><div><strong>Photo registration</strong><small>DEV TOOL · NOT PART OF THE EXPLORER</small></div></div>
+ <div id="status" role="status"></div>
+ <button id="save" class="primary">Save</button>
+</header>
+<main>
+ <section id="library" class="panel">
+  <input id="filter" type="search" placeholder="Filter photos" aria-label="Filter photos">
+  <ul id="photos"></ul>
+  <label id="drop">Drop photos here or <u>choose</u><input id="upload" type="file" accept="image/jpeg,image/png,image/webp,.heic" multiple hidden></label>
+ </section>
+ <section id="planPane" class="panel">
+  <div class="bar">
+   <label>Level<select id="level"></select></label>
+   <label>Cut<input id="cut" type="number" step=".1" min=".5" max="12" value="2.4"><small>m</small></label>
+   <small id="cursor"></small>
+  </div>
+  <div class="stage" id="planStage"><canvas id="plan"></canvas></div>
+  <small class="hint">Click to place a camera · drag to aim · right-drag or Shift-drag to pan · wheel to zoom</small>
+ </section>
+ <section id="comparePane" class="panel">
+  <div class="bar">
+   <div class="modes"><button data-mode="overlay" aria-pressed="true">Overlay</button><button data-mode="side" aria-pressed="false">Side by side</button></div>
+   <label>Photo<input id="opacity" type="range" min="0" max="1" step=".01" value=".5"></label>
+   <label><input id="difference" type="checkbox">Difference</label>
+   <label><input id="fog" type="checkbox">Fog</label>
+  </div>
+  <div class="stage" id="compareStage">
+   <div class="frame" id="renderFrame" hidden><canvas id="view"></canvas><img id="overlay" alt=""></div>
+   <div class="frame" id="photoFrame" hidden><img id="photo" alt="Selected photo"></div>
+   <p id="empty">Select a photo on the left, then click in the plan where it was taken.</p>
+  </div>
+  <small class="hint">Drag to turn · Shift-drag to roll · wheel to zoom (FOV) · WASD to move 10 cm (Shift ×10) · Q/E height · hold Space to show the photo</small>
+  <form id="pose">
+   <label>X<input name="x" type="number" step=".05"></label>
+   <label>Z<input name="z" type="number" step=".05"></label>
+   <label>Floor Y<input name="floor" type="number" step=".01"></label>
+   <label>Eye<input name="eye" type="number" step=".05"></label>
+   <label>Bearing°<input name="bearing" type="number" step=".1"></label>
+   <label>Pitch°<input name="pitch" type="number" step=".1"></label>
+   <label>Roll°<input name="roll" type="number" step=".1"></label>
+   <label>V-FOV°<input name="fov" type="number" step=".1" min="5" max="140"></label>
+   <label>Status<select name="status"><option value="rough">Rough</option><option value="aligned">Aligned</option><option value="mismatch">Model differs</option></select></label>
+   <label class="wide">Notes for the model<textarea name="notes" rows="2" placeholder="What does the photo show that the model lacks or gets wrong?"></textarea></label>
+   <div class="facts wide" id="facts"></div>
+   <div class="actions wide"><button type="button" id="forget" class="secondary">Clear pose</button><button type="button" id="copy" class="secondary">Copy entry</button></div>
+  </form>
+ </section>
+</main>
+<script type="module" src="/tools/photo-register/register.js"></script>
+</body></html>

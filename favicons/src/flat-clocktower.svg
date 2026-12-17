@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hamburg Hbf · Flat clock tower</title>
+  <defs>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#23455c"/>
+    <!-- hall roofline behind the tower -->
+    <path d="M-6 64V50a38 22 0 0 1 76 0v14Z" fill="#335d78"/>
+    <!-- tower body -->
+    <rect x="19" y="27" width="26" height="40" fill="#e3bc80"/>
+    <rect x="19" y="27" width="5" height="40" fill="#c99d63"/>
+    <!-- hip roof, lantern and finial -->
+    <path d="M15 28h34l-8-10H23Z" fill="#9b3b2c"/>
+    <path d="M26.5 18V10h11v8Z" fill="#3a2a2e"/>
+    <path d="M25 10.5h14L32 3Z" fill="#9b3b2c"/>
+    <!-- clock -->
+    <circle cx="32" cy="38" r="7.5" fill="#fff8e8"/>
+    <circle cx="32" cy="38" r="7.5" fill="none" stroke="#3a2a2e" stroke-width="1.4"/>
+    <path d="M32 33.2V38l3.6 2.4" fill="none" stroke="#23455c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- arched windows -->
+    <path d="M25 64V53a3 3 0 0 1 6 0v11ZM33 64V53a3 3 0 0 1 6 0v11Z" fill="#23455c"/>
+  </g>
+</svg>

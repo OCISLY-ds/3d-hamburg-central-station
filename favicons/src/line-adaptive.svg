@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#142941" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <title>Hamburg Hbf · Line (follows light/dark mode)</title>
+  <style>@media (prefers-color-scheme: dark) { svg { stroke: #e6eefb } }</style>
+  <!-- gable arch with glazing bars, on a platform line -->
+  <path d="M4 20.5V12a8 7.5 0 0 1 16 0v8.5"/>
+  <path d="M9 20.5V6.2M15 20.5V6.2M4 14.5h16"/>
+  <path d="M1.8 20.5h20.4"/>
+</svg>

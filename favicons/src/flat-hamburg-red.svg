@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hamburg Hbf · Flat Hamburg red</title>
+  <defs>
+    <clipPath id="glass"><path d="M17 49V35a15 13.5 0 0 1 30 0v14Z"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#d42a2f"/>
+  <g fill="#fff">
+    <!-- towers with pointed roofs -->
+    <path d="M5 50V23h11v27Z"/>
+    <path d="M48 50V23h11v27Z"/>
+    <path d="M3.5 23.5h14L10.5 9Z"/>
+    <path d="M46.5 23.5h14L53.5 9Z"/>
+    <!-- gable -->
+    <path d="M14 50V34a18 16 0 0 1 36 0v16Z"/>
+    <!-- plinth -->
+    <rect x="3" y="51" width="58" height="5" rx="1"/>
+  </g>
+  <!-- glazing grid cut out in red -->
+  <g clip-path="url(#glass)" stroke="#d42a2f" stroke-width="2.8" fill="none">
+    <path d="M24.5 18v32M32 18v32M39.5 18v32M14 40.5h36"/>
+  </g>
+  <g fill="#d42a2f">
+    <circle cx="10.5" cy="29.5" r="2.7"/>
+    <circle cx="53.5" cy="29.5" r="2.7"/>
+    <path d="M8.5 46v-6a2 2 0 0 1 4 0v6ZM51.5 46v-6a2 2 0 0 1 4 0v6Z"/>
+  </g>
+</svg>

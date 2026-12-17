@@ -1,0 +1,77 @@
+# Build the public site and upload it to the Hetzner web hosting over SFTP.
+# Setup and secrets: see "Automatic deployment" in README.md.
+name: Deploy to Hetzner
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two uploads at once; a newer push waits for the running one.
+concurrency:
+  group: deploy-hetzner
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Public build: no CityGML view, no LoD3 data except frontages.bin.
+      - run: npm run build
+
+      - name: Check build output
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          test -f dist/lod3/frontages.bin
+          test ! -e dist/lod3/district.bin
+
+      - name: Install lftp
+        run: sudo apt-get update -q && sudo apt-get install -y -q lftp
+
+      - name: Upload to Hetzner
+        env:
+          HOST: ${{ secrets.HETZNER_HOST }}
+          USERNAME: ${{ secrets.HETZNER_USER }}
+          SSH_KEY: ${{ secrets.HETZNER_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.HETZNER_KNOWN_HOSTS }}
+          PORT: ${{ vars.HETZNER_PORT || '22' }}
+          TARGET: ${{ vars.HETZNER_PATH || '.' }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Pinned host key: the upload fails instead of trusting an unknown server.
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh="ssh -a -x -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          # 1. New and changed files except index.html, so the old page keeps working.
+          # 2. index.html, which switches visitors to the new bundle.
+          # 3. Remove files that are no longer part of the build.
+          # .well-known/ is kept for certificate checks by the host.
+          lftp -u "$USERNAME," -p "$PORT" "sftp://$HOST" <<EOF
+          set sftp:connect-program "$ssh"
+          set net:max-retries 3
+          set net:timeout 30
+          set cmd:fail-exit yes
+          mirror --reverse --no-perms --parallel=4 --verbose --exclude-glob index.html --exclude-glob .well-known/ dist/ "$TARGET"
+          put -O "$TARGET" dist/index.html
+          mirror --reverse --no-perms --only-missing --delete --verbose --exclude-glob .well-known/ dist/ "$TARGET"
+          bye
+          EOF
+
+      - name: Remove key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

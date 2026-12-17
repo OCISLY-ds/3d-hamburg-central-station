@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Hamburg Hbf · Flat brand</title>
+  <rect width="64" height="64" rx="15" fill="#185bf1"/>
+  <!-- glazed gable end of the train hall -->
+  <path d="M10 46V33a22 17 0 0 1 44 0v13Z" fill="#fff"/>
+  <!-- radiating mullions and hub, drawn in the badge colour so they read as cut-outs -->
+  <g stroke="#185bf1" stroke-width="2.6" stroke-linecap="round" fill="none">
+    <path d="M32 44V14M32 44 19 17M32 44 45 17M32 44 10 27M32 44 54 27"/>
+  </g>
+  <path d="M24.5 46a7.5 7.5 0 0 1 15 0Z" fill="#185bf1"/>
+  <!-- plinth -->
+  <rect x="8" y="49" width="48" height="5" rx="2.5" fill="#fff"/>
+</svg>

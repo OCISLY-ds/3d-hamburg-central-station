@@ -1,0 +1,1165 @@
+{
+ "about": {
+  "tool": "tools/photo-register (npm run register)",
+  "frame": "Model metres as in lod3-frame.js: Y up, rails at Y=0, street and concourses at Y=8, +X toward Kirchenallee, +Z toward Südsteg.",
+  "photo": "Path relative to the repository root. images/ is local only (gitignored).",
+  "pose": "x, z: camera position. floor: Y of the surface the photographer stood on. eye: camera height above it. bearing: degrees clockwise from −Z (toward the Wandelhalle / north end), 90 = +X (Kirchenallee). pitch: degrees up. roll: degrees. fov: vertical field of view in degrees.",
+  "three": "camera.position.set(...position); camera.rotation.set(...rotation,\"YXZ\"); camera.fov=fov; camera.aspect=width/height",
+  "freeWalk": "Same fields as streetViews in free-walk.js (yaw and pitch in radians).",
+  "status": "rough: placed by eye. aligned: the render matches the photo. mismatch: the pose is right but the model differs; see notes.",
+  "render": "Model render from this pose at the photo aspect ratio, in tools/photo-register/renders/."
+ },
+ "updated": "2026-12-15T21:21:49.523Z",
+ "photos": [
+  {
+   "id": "interior_IMG_8270",
+   "photo": "images/interior/IMG_8270.jpeg",
+   "status": "rough",
+   "notes": "West along Südsteg from the S-Bahn end. The shop row is on the left and the main hall opens on the right. Seasonal lighting omitted.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:29:49"
+   },
+   "pose": {
+    "x": 49,
+    "z": 50,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 270,
+    "pitch": 4,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:21:47.871Z",
+   "three": {
+    "position": [49,9.6,50],
+    "rotation": [0.0698,-4.7124,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 49,
+    "z": 50,
+    "yaw": -4.712,
+    "pitch": 0.07,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "s3",
+    "nodeDistance": 2.7,
+    "place": "Steindamm",
+    "placeDistance": 33,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8270.jpg"
+  },
+  {
+   "id": "interior_IMG_8275",
+   "photo": "images/interior/IMG_8275.jpeg",
+   "status": "rough",
+   "notes": "West near the 7/8 landing. Smaller platform displays in the foreground are omitted. The paired blue boards farther along the aisle are the reference.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:30:40"
+   },
+   "pose": {
+    "x": 4.6,
+    "z": 46.6,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 265,
+    "pitch": 6,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:21:47.968Z",
+   "three": {
+    "position": [4.6,9.6,46.6],
+    "rotation": [0.1047,-4.6251,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 4.6,
+    "z": 46.6,
+    "yaw": -4.625,
+    "pitch": 0.105,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "stop7",
+    "nodeDistance": 3.5,
+    "place": "Südsteg",
+    "placeDistance": 6.4,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8275.jpg"
+  },
+  {
+   "id": "interior_IMG_8279",
+   "photo": "images/interior/IMG_8279.jpeg",
+   "status": "rough",
+   "notes": "Looking east with tracks on the left. The suspended blue boards span the aisle. Their dimensions and distance from 11/12 are estimates.",
+   "width": 3024,
+   "height": 4032,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 23,
+    "focal": 2.22,
+    "taken": "2026-12-15T15:31:23"
+   },
+   "pose": {
+    "x": -17.8,
+    "z": 45.6,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 115,
+    "pitch": 7,
+    "roll": 0,
+    "fov": 73.9
+   },
+   "updated": "2026-12-15T21:21:47.975Z",
+   "three": {
+    "position": [-17.8,9.6,45.6],
+    "rotation": [0.1222,-2.0071,0],
+    "order": "YXZ",
+    "fov": 73.9
+   },
+   "freeWalk": {
+    "x": -17.8,
+    "z": 45.6,
+    "yaw": -2.007,
+    "pitch": 0.122,
+    "fov": 73.9
+   },
+   "near": {
+    "node": "stop11",
+    "nodeDistance": 5.6,
+    "place": "Südsteg",
+    "placeDistance": 18.6,
+    "facing": "Kirchenallee / Südsteg"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8279.jpg"
+  },
+  {
+   "id": "interior_IMG_8281",
+   "photo": "images/interior/IMG_8281.jpeg",
+   "status": "rough",
+   "notes": "Rear 11/12 bank. The overhead arrows point left to 1–8. The descending escalator is to the left of the stairs when looking south.",
+   "width": 3024,
+   "height": 4032,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 23,
+    "focal": 2.22,
+    "taken": "2026-12-15T15:31:27"
+   },
+   "pose": {
+    "x": -21,
+    "z": 47,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 189,
+    "pitch": 4,
+    "roll": 0,
+    "fov": 73.9
+   },
+   "updated": "2026-12-15T21:21:47.981Z",
+   "three": {
+    "position": [-21,9.6,47],
+    "rotation": [0.0698,-3.2987,0],
+    "order": "YXZ",
+    "fov": 73.9
+   },
+   "freeWalk": {
+    "x": -21,
+    "z": 47,
+    "yaw": -3.299,
+    "pitch": 0.07,
+    "fov": 73.9
+   },
+   "near": {
+    "node": "stop11",
+    "nodeDistance": 4,
+    "place": "Südsteg",
+    "placeDistance": 21.4,
+    "facing": "Südsteg (+Z)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8281.jpg"
+  },
+  {
+   "id": "interior_IMG_8284",
+   "photo": "images/interior/IMG_8284.jpeg",
+   "status": "rough",
+   "notes": "View back to the rear 13/14 bay from the west end. The 13 marker and arrow toward 1–12 locate the portal.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:32:09"
+   },
+   "pose": {
+    "x": -51,
+    "z": 48.5,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 144,
+    "pitch": 6,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:21:47.991Z",
+   "three": {
+    "position": [-51,9.6,48.5],
+    "rotation": [0.1047,-2.5133,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": -51,
+    "z": 48.5,
+    "yaw": -2.513,
+    "pitch": 0.105,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "moeTop",
+    "nodeDistance": 2.5,
+    "place": "Mönckebergstraße",
+    "placeDistance": 14.4,
+    "facing": "Kirchenallee / Südsteg"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8284.jpg"
+  },
+  {
+   "id": "interior_IMG_8305",
+   "photo": "images/interior/IMG_8305.jpeg",
+   "status": "rough",
+   "notes": "Rounded gallery corner and passage below. The 5/6 sign and the east stair photographs eleven seconds later place this at the east end.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:41:14"
+   },
+   "pose": {
+    "x": 31.66,
+    "z": -82.28,
+    "floor": 12.43,
+    "eye": 1.6,
+    "bearing": 219,
+    "pitch": -8,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.196Z",
+   "three": {
+    "position": [31.66,14.03,-82.28],
+    "rotation": [-0.1396,-3.8223,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 31.7,
+    "z": -82.3,
+    "yaw": -3.822,
+    "pitch": -0.14,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "eastInside1Inner",
+    "nodeDistance": 21.3,
+    "place": "Wandelhalle",
+    "placeDistance": 49.4,
+    "facing": "Südsteg / west side"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8305.jpg"
+  },
+  {
+   "id": "interior_IMG_8311",
+   "photo": "images/interior/IMG_8311.jpeg",
+   "status": "rough",
+   "notes": "Covered upper link to the lookout. Flat soffit, two rows of lights and glazing on both sides.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:42:30"
+   },
+   "pose": {
+    "x": 0.56,
+    "z": -73.92,
+    "floor": 12.43,
+    "eye": 1.6,
+    "bearing": 176,
+    "pitch": 0,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.179Z",
+   "three": {
+    "position": [0.56,14.03,-73.92],
+    "rotation": [0,-3.0718,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 0.6,
+    "z": -73.9,
+    "yaw": -3.072,
+    "pitch": 0,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "hall",
+    "nodeDistance": 25.8,
+    "place": "Wandelhalle",
+    "placeDistance": 25.8,
+    "facing": "Südsteg (+Z)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8311.jpg"
+  },
+  {
+   "id": "interior_IMG_8312",
+   "photo": "images/interior/IMG_8312.jpeg",
+   "status": "rough",
+   "notes": "Looking across the central glass-railed bridge away from the covered link. Photographed two seconds after IMG_8311. The spaces to either side are open to EG.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:42:32"
+   },
+   "pose": {
+    "x": 1.45,
+    "z": -75.48,
+    "floor": 12.43,
+    "eye": 1.6,
+    "bearing": 348,
+    "pitch": -3,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.187Z",
+   "three": {
+    "position": [1.45,14.03,-75.48],
+    "rotation": [-0.0524,-6.0737,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 1.5,
+    "z": -75.5,
+    "yaw": -6.074,
+    "pitch": -0.052,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "hall",
+    "nodeDistance": 24.4,
+    "place": "Wandelhalle",
+    "placeDistance": 24.4,
+    "facing": "north end (−Z)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8312.jpg"
+  },
+  {
+   "id": "interior_IMG_8317",
+   "photo": "images/interior/IMG_8317.jpeg",
+   "status": "rough",
+   "notes": "West along Nordsteg from the low east link. Inlay turns into the aisle and the balcony projects past the suspended transom.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:44:25"
+   },
+   "pose": {
+    "x": 42.5,
+    "z": -61.1,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 266,
+    "pitch": -1,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.204Z",
+   "three": {
+    "position": [42.5,9.6,-61.1],
+    "rotation": [-0.0175,-4.6426,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 42.5,
+    "z": -61.1,
+    "yaw": -4.643,
+    "pitch": -0.017,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "northBend",
+    "nodeDistance": 5.5,
+    "place": "Wandelhalle",
+    "placeDistance": 47.4,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8317.jpg"
+  },
+  {
+   "id": "interior_IMG_8318",
+   "photo": "images/interior/IMG_8318.jpeg",
+   "status": "rough",
+   "notes": "Light grid at the east junction. Compare the angled fascia with the step back into the lower entrance.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:44:27"
+   },
+   "pose": {
+    "x": 46.2,
+    "z": -61.9,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 97,
+    "pitch": -6,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.211Z",
+   "three": {
+    "position": [46.2,9.6,-61.9],
+    "rotation": [-0.1047,-1.693,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 46.2,
+    "z": -61.9,
+    "yaw": -1.693,
+    "pitch": -0.105,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "northBend",
+    "nodeDistance": 1.8,
+    "place": "Kirchenallee",
+    "placeDistance": 44,
+    "facing": "Kirchenallee (+X)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8318.jpg"
+  },
+  {
+   "id": "interior_IMG_8322",
+   "photo": "images/interior/IMG_8322.jpeg",
+   "status": "rough",
+   "notes": "From the lower entrance crossing toward the covered link, with the turn west to mainline tracks beyond.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:45:34"
+   },
+   "pose": {
+    "x": 48,
+    "z": -54,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 356,
+    "pitch": 4,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.220Z",
+   "three": {
+    "position": [48,9.6,-54],
+    "rotation": [0.0698,-6.2134,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 48,
+    "z": -54,
+    "yaw": -6.213,
+    "pitch": 0.07,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "n3",
+    "nodeDistance": 2,
+    "place": "Kirchenallee",
+    "placeDistance": 47.7,
+    "facing": "north end (−Z)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8322.jpg"
+  },
+  {
+   "id": "interior_IMG_8323",
+   "photo": "images/interior/IMG_8323.jpeg",
+   "status": "rough",
+   "notes": "South toward the 3/4 landing. Low panelled ceiling, then open view over the descending flight.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:45:38"
+   },
+   "pose": {
+    "x": 48,
+    "z": -57,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 180,
+    "pitch": -5,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.228Z",
+   "three": {
+    "position": [48,9.6,-57],
+    "rotation": [-0.0873,-3.1416,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 48,
+    "z": -57,
+    "yaw": -3.142,
+    "pitch": -0.087,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "n3",
+    "nodeDistance": 1,
+    "place": "Kirchenallee",
+    "placeDistance": 45.7,
+    "facing": "Südsteg (+Z)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8323.jpg"
+  },
+  {
+   "id": "interior_IMG_8337",
+   "photo": "images/interior/IMG_8337.jpeg",
+   "status": "rough",
+   "notes": "Platform 11/12. Lift entry from the south and transverse paving stripe. The model straightens the island.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:49:39"
+   },
+   "pose": {
+    "x": -26.1,
+    "z": -57,
+    "floor": 0.76,
+    "eye": 1.6,
+    "bearing": 4,
+    "pitch": 0,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.237Z",
+   "three": {
+    "position": [-26.1,2.36,-57],
+    "rotation": [0,-0.0698,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": -26.1,
+    "z": -57,
+    "yaw": -0.07,
+    "pitch": 0,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "liftApproach11",
+    "nodeDistance": 1.1,
+    "place": "Gleis 11 / 12",
+    "placeDistance": 57.1,
+    "facing": "north end (−Z)"
+   },
+   "render": "tools/photo-register/renders/interior_IMG_8337.jpg"
+  },
+  {
+   "id": "interior_nordsteg-eg-platform-overview_looking-down-another-passage",
+   "photo": "images/interior/nordsteg-eg-platform-overview/looking-down-another-passage.jpeg",
+   "status": "rough",
+   "notes": "Facing the arcade beneath paired recessed lights. Capture order suggests 7/8 after 5/6. The exact passage remains uncertain.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:46:28"
+   },
+   "pose": {
+    "x": 5.43,
+    "z": -59.02,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 356,
+    "pitch": 0,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:02.905Z",
+   "three": {
+    "position": [5.43,9.6,-59.02],
+    "rotation": [0,-6.2134,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 5.4,
+    "z": -59,
+    "yaw": -6.213,
+    "pitch": 0,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "passage1Exit",
+    "nodeDistance": 0.2,
+    "place": "Wandelhalle",
+    "placeDistance": 23.6,
+    "facing": "north end (−Z)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-eg-platform-overview_looking-down-another-passage.jpg"
+  },
+  {
+   "id": "interior_nordsteg-eg-platform-overview_looking-east-to-west",
+   "photo": "images/interior/nordsteg-eg-platform-overview/looking-east-to-west.jpeg",
+   "status": "rough",
+   "notes": "West under the steel balcony, clock ahead, track guard on the left. Clock location is estimated from the line of sight.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:46:50"
+   },
+   "pose": {
+    "x": -2.18,
+    "z": -55.44,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 266,
+    "pitch": 1,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.085Z",
+   "three": {
+    "position": [-2.18,9.6,-55.44],
+    "rotation": [0.0175,-4.6426,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": -2.2,
+    "z": -55.4,
+    "yaw": -4.643,
+    "pitch": 0.017,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "nEsc7_0Top",
+    "nodeDistance": 4.3,
+    "place": "Wandelhalle",
+    "placeDistance": 26.6,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-eg-platform-overview_looking-east-to-west.jpg"
+  },
+  {
+   "id": "interior_nordsteg-eg-platform-overview_looking-through-one-of-the-passages-to-the-hall",
+   "photo": "images/interior/nordsteg-eg-platform-overview/looking-through-one-of-the-passages-to-the-hall.jpeg",
+   "status": "rough",
+   "notes": "North through a shop-lined passage. Nine seconds after the east junction view. The lift recess on the left and capture order suggest 5/6.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:46:06"
+   },
+   "pose": {
+    "x": 25.33,
+    "z": -61.89,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 356,
+    "pitch": -2,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.052Z",
+   "three": {
+    "position": [25.33,9.6,-61.89],
+    "rotation": [-0.0349,-6.2134,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 25.3,
+    "z": -61.9,
+    "yaw": -6.213,
+    "pitch": -0.035,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "passage2Exit",
+    "nodeDistance": 1.7,
+    "place": "Wandelhalle",
+    "placeDistance": 32.3,
+    "facing": "north end (−Z)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-eg-platform-overview_looking-through-one-of-the-passages-to-the-hall.jpg"
+  },
+  {
+   "id": "interior_nordsteg-eg-platform-overview_looking-west-from-east",
+   "photo": "images/interior/nordsteg-eg-platform-overview/looking-west-from-east.jpeg",
+   "status": "rough",
+   "notes": "West from the low ceiling at the S-Bahn end. The balcony ends before the eastern junction.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:45:57"
+   },
+   "pose": {
+    "x": 41.04,
+    "z": -60.97,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 266,
+    "pitch": 3,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.093Z",
+   "three": {
+    "position": [41.04,9.6,-60.97],
+    "rotation": [0.0524,-4.6426,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 41,
+    "z": -61,
+    "yaw": -4.643,
+    "pitch": 0.052,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "northBend",
+    "nodeDistance": 7,
+    "place": "Wandelhalle",
+    "placeDistance": 46.1,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-eg-platform-overview_looking-west-from-east.jpg"
+  },
+  {
+   "id": "interior_nordsteg-eg-platform-overview_looking-west-to-east",
+   "photo": "images/interior/nordsteg-eg-platform-overview/looking-west-to-east.jpeg",
+   "status": "rough",
+   "notes": "East with 7/8 to the right, pale inlay leading toward the passage. The precise bay under the lookout is uncertain.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:46:47"
+   },
+   "pose": {
+    "x": -2.18,
+    "z": -55.44,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 86,
+    "pitch": -2,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.102Z",
+   "three": {
+    "position": [-2.18,9.6,-55.44],
+    "rotation": [-0.0349,-1.501,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": -2.2,
+    "z": -55.4,
+    "yaw": -1.501,
+    "pitch": -0.035,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "nEsc7_0Top",
+    "nodeDistance": 4.3,
+    "place": "Wandelhalle",
+    "placeDistance": 26.6,
+    "facing": "Kirchenallee (+X)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-eg-platform-overview_looking-west-to-east.jpg"
+  },
+  {
+   "id": "interior_nordsteg-high-1og_looking-east",
+   "photo": "images/interior/nordsteg-high-1og/looking-east.jpeg",
+   "status": "rough",
+   "notes": "The paving, eye-level shops and rails overhead place this view on EG despite the folder name. The east clock bridge and island are ahead.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:42:52"
+   },
+   "pose": {
+    "x": 11.97,
+    "z": -82.82,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 86,
+    "pitch": 4,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.123Z",
+   "three": {
+    "position": [11.97,9.6,-82.82],
+    "rotation": [0.0698,-1.501,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 12,
+    "z": -82.8,
+    "yaw": -1.501,
+    "pitch": 0.07,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "passage1",
+    "nodeDistance": 8.2,
+    "place": "Wandelhalle",
+    "placeDistance": 12,
+    "facing": "Kirchenallee (+X)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-high-1og_looking-east.jpg"
+  },
+  {
+   "id": "interior_nordsteg-high-1og_looking-west",
+   "photo": "images/interior/nordsteg-high-1og/looking-west.jpeg",
+   "status": "rough",
+   "notes": "Looking along the narrow balcony from the rounded lookout. The west end steps around a recess. Seasonal lights omitted.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:43:08"
+   },
+   "pose": {
+    "x": -3.33,
+    "z": -53.2,
+    "floor": 12.43,
+    "eye": 1.6,
+    "bearing": 266,
+    "pitch": -10,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.113Z",
+   "three": {
+    "position": [-3.33,14.03,-53.2],
+    "rotation": [-0.1745,-4.6426,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": -3.3,
+    "z": -53.2,
+    "yaw": -4.643,
+    "pitch": -0.175,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "nEsc7_0Top",
+    "nodeDistance": 22.8,
+    "place": "Wandelhalle",
+    "placeDistance": 46.7,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_nordsteg-high-1og_looking-west.jpg"
+  },
+  {
+   "id": "interior_northeast-entry_looking-down-towards-north-east-entry-to-the-right-same-position-on-stairs",
+   "photo": "images/interior/northeast-entry/looking-down-towards-north-east-entry-to-the-right-same-position-on-stairs.jpeg",
+   "status": "rough",
+   "notes": "Shared position on the east gallery stairs. Main portal beneath the high window, southbound passage to the right. Wege identifies the short stair beside the portal as access to a closed unit. Its rise is estimated.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:41:26"
+   },
+   "pose": {
+    "x": 38.16,
+    "z": -83.83,
+    "floor": 10.85,
+    "eye": 1.6,
+    "bearing": 121,
+    "pitch": -12,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.142Z",
+   "three": {
+    "position": [38.16,12.45,-83.83],
+    "rotation": [-0.2094,-2.1118,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 38.2,
+    "z": -83.8,
+    "yaw": -2.112,
+    "pitch": -0.209,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "eastInside1Outer",
+    "nodeDistance": 20,
+    "place": "Wandelhalle",
+    "placeDistance": 49.6,
+    "facing": "Kirchenallee / Südsteg"
+   },
+   "render": "tools/photo-register/renders/interior_northeast-entry_looking-down-towards-north-east-entry-to-the-right-same-position-on-stairs.jpg"
+  },
+  {
+   "id": "interior_northeast-entry_looking-down-towards-northeast-entry",
+   "photo": "images/interior/northeast-entry/looking-down-towards-northeast-entry.jpeg",
+   "status": "rough",
+   "notes": "Shared position on the east gallery stairs. Main portal beneath the high window, southbound passage to the right. Wege identifies the short stair beside the portal as access to a closed unit. Its rise is estimated.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:41:25"
+   },
+   "pose": {
+    "x": 38.16,
+    "z": -83.83,
+    "floor": 10.85,
+    "eye": 1.6,
+    "bearing": 85,
+    "pitch": -14,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.132Z",
+   "three": {
+    "position": [38.16,12.45,-83.83],
+    "rotation": [-0.2443,-1.4835,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 38.2,
+    "z": -83.8,
+    "yaw": -1.484,
+    "pitch": -0.244,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "eastInside1Outer",
+    "nodeDistance": 20,
+    "place": "Wandelhalle",
+    "placeDistance": 49.6,
+    "facing": "Kirchenallee (+X)"
+   },
+   "render": "tools/photo-register/renders/interior_northeast-entry_looking-down-towards-northeast-entry.jpg"
+  },
+  {
+   "id": "interior_second-north-east-entry-more-towards-south_IMG_8319",
+   "photo": "images/interior/second-north-east-entry-more-towards-south/IMG_8319.jpeg",
+   "status": "rough",
+   "notes": "West through the lower porch toward the faceted shop opposite. The left aisle leads to 3/4, the right to Nordsteg.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:45:00"
+   },
+   "pose": {
+    "x": 63.8,
+    "z": -56,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 270,
+    "pitch": 3,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.150Z",
+   "three": {
+    "position": [63.8,9.6,-56],
+    "rotation": [0.0524,-4.7124,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 63.8,
+    "z": -56,
+    "yaw": -4.712,
+    "pitch": 0.052,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "n1",
+    "nodeDistance": 5.8,
+    "place": "Kirchenallee",
+    "placeDistance": 36.4,
+    "facing": "west side (−X)"
+   },
+   "render": "tools/photo-register/renders/interior_second-north-east-entry-more-towards-south_IMG_8319.jpg"
+  },
+  {
+   "id": "interior_second-north-east-entry-more-towards-south_IMG_8320",
+   "photo": "images/interior/second-north-east-entry-more-towards-south/IMG_8320.jpeg",
+   "status": "rough",
+   "notes": "S-Bahn stair mouth and glass porch. Position estimated from the canopy posts and station wall on the right.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:45:07"
+   },
+   "pose": {
+    "x": 69.4,
+    "z": -59.2,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 181,
+    "pitch": -4,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.161Z",
+   "three": {
+    "position": [69.4,9.6,-59.2],
+    "rotation": [-0.0698,-3.159,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 69.4,
+    "z": -59.2,
+    "yaw": -3.159,
+    "pitch": -0.07,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "deck1",
+    "nodeDistance": 3.3,
+    "place": "Kirchenallee",
+    "placeDistance": 31,
+    "facing": "Südsteg (+Z)"
+   },
+   "render": "tools/photo-register/renders/interior_second-north-east-entry-more-towards-south_IMG_8320.jpg"
+  },
+  {
+   "id": "interior_second-north-east-entry-more-towards-south_IMG_8321",
+   "photo": "images/interior/second-north-east-entry-more-towards-south/IMG_8321.jpeg",
+   "status": "rough",
+   "notes": "Looking out from the high crossing through the shorter east vault. The flanking shop fascias end at the low door soffit.",
+   "width": 4284,
+   "height": 5712,
+   "exif": {
+    "device": "iPhone 16 Pro",
+    "focal35": 24,
+    "focal": 6.76,
+    "taken": "2026-12-15T15:45:30"
+   },
+   "pose": {
+    "x": 46.1,
+    "z": -56,
+    "floor": 8,
+    "eye": 1.6,
+    "bearing": 90,
+    "pitch": 10,
+    "roll": 0,
+    "fov": 71.6
+   },
+   "updated": "2026-12-15T21:18:03.171Z",
+   "three": {
+    "position": [46.1,9.6,-56],
+    "rotation": [0.1745,-1.5708,0],
+    "order": "YXZ",
+    "fov": 71.6
+   },
+   "freeWalk": {
+    "x": 46.1,
+    "z": -56,
+    "yaw": -1.571,
+    "pitch": 0.175,
+    "fov": 71.6
+   },
+   "near": {
+    "node": "n3",
+    "nodeDistance": 1.9,
+    "place": "Kirchenallee",
+    "placeDistance": 47.8,
+    "facing": "Kirchenallee (+X)"
+   },
+   "render": "tools/photo-register/renders/interior_second-north-east-entry-more-towards-south_IMG_8321.jpg"
+  }
+ ]
+}
