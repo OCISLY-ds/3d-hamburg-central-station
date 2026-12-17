@@ -8,7 +8,10 @@
     "build:full": "vite build --mode full",
     "lod3": "node scripts/build-lod3.mjs",
     "terrain": "node scripts/build-terrain.mjs",
-    "register": "node tools/photo-register/serve.mjs"
+    "register": "node tools/photo-register/serve.mjs",
+    "check:offline": "node checks/stair-check.mjs && node checks/motion-check.mjs && node checks/platform-check.mjs",
+    "check:ui": "node checks/smoke.mjs && node checks/cut-check.mjs",
+    "check": "npm run check:offline && node checks/smoke.mjs && node checks/cut-check.mjs && node checks/camera-check.mjs && node checks/walk-check.mjs && node checks/free-check.mjs && node checks/wandelhalle-check.mjs && node checks/welcome-check.mjs && node checks/entrance-check.mjs && node checks/east-check.mjs && node checks/north-check.mjs && node checks/south-check.mjs && node checks/southeast-check.mjs && node checks/suedsteg-check.mjs && node checks/west-check.mjs && node checks/lod3-check.mjs && node checks/clearance.mjs"
   },
   "dependencies": {
     "polygon-clipping": "^0.15.7",

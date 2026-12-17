@@ -33,7 +33,7 @@ chains = [
     ('Service', 4.7, [28665125]),
 ]
 frame = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
-    "import {frame} from './lod3-frame.js'; console.log(JSON.stringify(frame))"]))
+    "import {frame} from './src/core/lod3-frame.js'; console.log(JSON.stringify(frame))"]))
 c, s = cos(frame['angle']), sin(frame['angle'])
 project = Transformer.from_crs(4326, 25832, always_xy=True)
 
@@ -54,7 +54,7 @@ for name, width, ids in chains:
         pts = [point(nodes[n.get('ref')]) for n in w.iter('nd')]
         out.append(dict(id=wid, name=name, lanes=int(tags.get('lanes', 1)),
                         width=width, points=pts))
-Path('streets.json').write_text('[\n'+',\n'.join(json.dumps(r, ensure_ascii=False,
+Path('src/city/streets.json').write_text('[\n'+',\n'.join(json.dumps(r, ensure_ascii=False,
     separators=(',', ':')) for r in out)+'\n]\n')
 
 # Outer streets give context to the 512 m terrain square. Preserve the
@@ -84,6 +84,6 @@ for wid, w in ways.items():
     lanes = int(tags.get('lanes', 1 if tags.get('oneway') == 'yes' else 2))
     context.append(dict(id=wid, name=tags.get('name', ''), lanes=lanes,
                         width=3.2 if kind in primary else 2.8, points=pts))
-Path('street-context.json').write_text(json.dumps(dict(bridges=bridges, streets=context),
+Path('src/city/street-context.json').write_text(json.dumps(dict(bridges=bridges, streets=context),
     ensure_ascii=False, separators=(',', ':')).replace('},{', '},\n{')+'\n')
 print(len(out), 'station ways,', len(context), 'outer ways,', len(bridges), 'bridges')

@@ -4,9 +4,12 @@ dist/
 
 # Source geodata: 1.7 GB incl. a 174 MB zip, over GitHub's 100 MB file limit.
 # Only the derived files in public/lod3/ are needed at runtime.
-# See DATA-SOURCES.md for how to obtain and clip them.
+# See docs/DATA-SOURCES.md for how to obtain and clip them.
 data/
 /hbf_lod3_2025_800m.gml
+
+# GDAL writes a schema cache next to any GML it reads
+*.gfs
 
 # Reference photos (162 MB), used only while modelling, never loaded by the app
 images/
@@ -15,7 +18,7 @@ images/
 tools/photo-register/renders/
 
 # Favicon generator previews; the shipped icons live in public/
-favicons/out/
+tools/favicons/out/
 
 # Local and OS files
 .DS_Store

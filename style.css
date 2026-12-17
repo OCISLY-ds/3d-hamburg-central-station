@@ -118,7 +118,7 @@ select{display:block;width:100%;border:0;background:transparent;font:bold 14px A
 .entrance.pin:hover,.entrance.pin:focus-visible{background:#10367d}
 .entrance svg{width:18px}
 #lodPanel{position:fixed;inset:0;pointer-events:none;z-index:2}
-#lodBar{width:min(254px,calc(100vw - 42px));display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px 0}
+#lodBar{width:min(254px,calc(100vw - 84px));display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px 0}
 .lodViewpoint,#lodLayers{grid-column:span 2}
 .lodViewpoint{position:relative;min-width:0}
 #lodFocus{appearance:none;height:38px;margin:0;padding:0 38px 0 12px}

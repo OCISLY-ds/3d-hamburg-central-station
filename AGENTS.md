@@ -2,6 +2,19 @@
 
 Three.js station explorer built with Vite. Preserve the current UI unless the task explicitly changes it. The model is illustrative and unsuitable for real-world navigation.
 
+## Layout
+
+- `src/main.js` runs the app and `src/model.js` assembles the station. Other modules sit in `src/` by area:
+  - `core/`: batching, materials, lighting and the registration frame.
+  - `plans/`: shared footprints, routes and stair openings.
+  - `exterior/`: façades, signs and street vehicles.
+  - `platforms/`: platforms, canopies, fittings and trains.
+  - `interior/`: halls, bridges and interchange.
+  - `city/`: CityGML, terrain and street data.
+  - `walk/`: walking worlds, collisions and routes.
+  - `ui/`: views, dialogs, language and input.
+- `checks/` holds the checks, `docs/` the notes, `scripts/` the data builds and `tools/` the photo registration and pixel-art generators. `public/` is served as is.
+
 ## Geometry
 
 - Work in metres. Y is up, rails are at Y=0, street and concourses at Y=8. +X points toward Kirchenallee and +Z toward Südsteg. `model.js` applies the 8 m offset to exterior groups. Check local transforms before placing geometry.
@@ -38,7 +51,7 @@ Three.js station explorer built with Vite. Preserve the current UI unless the ta
 - Show state with `aria-pressed` or `aria-expanded`. Pressed buttons use `--blue` with `--bevel`. Use white text only on `--blue`, `--slate` or line colours.
 - Type: Arial for text, `--mono` for labels, `small`, bearings and distances. Load no web fonts and request nothing from outside.
 - Map pins are square, `--slate`, with a 2 px `--paper` border and a hard shadow. U-Bahn and S-Bahn pins, route-step chips (`--color`) and the route line keep their line colours. The route overlay blue must match the 3D walk route.
-- Generate pixel art (logo, wordmark, favicons) with `node favicons/build.mjs`, which writes to `public/`. Edit the generator, not the files in `public/`. Show pixel art at whole-number scales with `image-rendering:pixelated`: logo 48 px, wordmark 30 px (20 px at ≤740 px). Keep alt text on the wordmark.
+- Generate pixel art (logo, wordmark, favicons) with `node tools/favicons/build.mjs`, which writes to `public/`. Edit the generator, not the files in `public/`. Show pixel art at whole-number scales with `image-rendering:pixelated`: logo 48 px, wordmark 30 px (20 px at ≤740 px). Keep alt text on the wordmark.
 - Keep the header height stable. Panels sit at fixed offsets below it, and `frameCutaway` and the cutaway pins measure the `header` bottom.
 - Cutaway has no focus bar. Free walk starts from `#entryWalk`. Do not add view-specific bars under the nav.
 - Breakpoints: 850, 740 and 600 px, plus `pointer:coarse`. Check every change at 1200×760 and 390×800, including touch controls.
@@ -46,6 +59,6 @@ Three.js station explorer built with Vite. Preserve the current UI unless the ta
 
 ## Verification
 
-For Wandelhalle or Nordsteg changes, run `node wandelhalle-check.mjs` with Vite running. Inspect the entrance sightlines, passages and gallery from both levels. Use `node free-check.mjs` to check circulation and headroom.
+For Wandelhalle or Nordsteg changes, run `node checks/wandelhalle-check.mjs` with Vite running. Inspect the entrance sightlines, passages and gallery from both levels. Use `node checks/free-check.mjs` to check circulation and headroom.
 
-Run `npm run build` and relevant checks. The plain build leaves out the CityGML view and its data; use `npm run build:full` or the dev server to check it. See "Development, build and deployment" in `README.md`. `node stair-check.mjs` runs offline. Browser checks use Chrome and `npm run dev` at `http://localhost:5173`. Run the matching façade check or `node camera-check.mjs`, `node free-check.mjs` and `node walk-check.mjs` as applicable. For UI changes, run `node smoke.mjs` and `node cut-check.mjs`. Screenshot all five views, the route walk, Free walk and the Exterior settings menu, on desktop and mobile. Inspect the changed views visually.
+Run `npm run build` and relevant checks. The plain build leaves out the CityGML view and its data; use `npm run build:full` or the dev server to check it. See "Development, build and deployment" in `README.md`. `npm run check:offline` runs the checks that need no server. Browser checks use Chrome and `npm run dev` at `http://localhost:5173`, or `BASE_URL` if set; share their setup through `checks/lib.mjs`. `npm run check:ui` runs the UI checks and `npm run check` runs everything. Run the matching façade check or `node checks/camera-check.mjs`, `node checks/free-check.mjs` and `node checks/walk-check.mjs` as applicable. For UI changes, run `node checks/smoke.mjs` and `node checks/cut-check.mjs`. Screenshot all five views, the route walk, Free walk and the Exterior settings menu, on desktop and mobile. Inspect the changed views visually.
