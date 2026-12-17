@@ -1,5 +1,5 @@
 import {paths} from './model.js'
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 for(const a in paths.places)for(const b in paths.places){
  const ids=paths.route(a,b)
@@ -27,13 +27,13 @@ assert.ok(paths.route('west','uEast').includes('halleA'))
 assert.ok(paths.route('east','uWest').includes('split'))
 assert.ok(paths.route('p3','u3b','lift').includes('U30'))
 assert.ok(paths.route('p1','u1','lift').includes('u1Street'))
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
 const p=await browser.newPage({viewport:{width:1100,height:740}})
 await p.addInitScript(()=>localStorage.setItem('hbf.language','en'))
 const errors=[]
 p.on('pageerror',err=>errors.push(err.message))
-await p.goto('http://localhost:5173/#cutaway')
+await p.goto(base+'/#cutaway')
 await p.waitForSelector('canvas',{timeout:5000})
 for(const label of ['Cutaway','Exterior','Platforms','Gleis 1','Gleis 8']){
  if(label.startsWith('Gleis'))await p.click('#home')
@@ -68,7 +68,7 @@ assert.equal(await p.inputValue('#from'),'u3b')
 assert.ok(await p.isVisible('#route'))
 assert.equal(await p.locator('[data-view=Interiors]').count(),0)
 await p.setViewportSize({width:390,height:844})
-await p.goto('http://localhost:5173/#interiors/u3')
+await p.goto(base+'/#interiors/u3')
 await p.waitForSelector('[data-view=Cutaway][aria-pressed=true]')
 assert.ok(!p.url().includes('#interiors'))
 await p.locator('[data-view=Transfers]').click()

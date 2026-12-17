@@ -1,13 +1,13 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const p=await browser.newPage({viewport:{width:1160,height:790}})
  p.setDefaultTimeout(7500)
  const errors=[]
  p.on('pageerror',err=>{errors.push(err.message);console.log(err.stack)})
  p.on('console',m=>{if(m.type()==='error'){errors.push(m.text());console.log(m.text().slice(0,600))}})
- await p.goto('http://localhost:5173/#exterior/northeast')
+ await p.goto(base+'/#exterior/northeast')
  const shot=async label=>{await p.waitForTimeout(300);await p.screenshot({path:'/tmp/entry-'+label+'.jpg',quality:94})}
  await p.waitForSelector('#exteriorTools[data-preset=northeast]')
  await shot('roof')
@@ -31,10 +31,10 @@ try{
    await p.click('#exitRoam')
    await p.click('#home')
  }
- await p.goto('http://localhost:5173/#exterior/northeast')
+ await p.goto(base+'/#exterior/northeast')
  await p.setViewportSize({width:390,height:844})
  await shot('phone')
- await p.goto('http://localhost:5173/#free/canopy')
+ await p.goto(base+'/#free/canopy')
  await p.waitForSelector('#spawn')
  await shot('mobile')
  await p.click('#exitRoam')

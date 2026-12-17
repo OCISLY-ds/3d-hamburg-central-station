@@ -1,9 +1,9 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 
 // Test the visible meshes, including instanced furniture, independently
 // of the route graph and the floor polygons used for walking.
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1200,height:760}})
  const errors=[]
@@ -13,7 +13,7 @@ try{
    const response=await route.fetch()
    await route.fulfill({response,body:await response.text()+'\nwindow.stationTest={model,groups,paths,T}\n'})
  })
- await page.goto('http://localhost:5173/#cutaway')
+ await page.goto(base+'/#cutaway')
  await page.waitForFunction(()=>window.stationTest)
  for(const mode of ['Cutaway','Exterior','Walk']){
    if(mode!=='Walk')await page.click('[data-view='+mode+']')

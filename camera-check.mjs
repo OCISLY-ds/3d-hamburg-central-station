@@ -1,6 +1,6 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1200,height:780}})
  await page.addInitScript(()=>localStorage.setItem('hbf.language','en'))
@@ -22,7 +22,7 @@ try{
    await page.mouse.move(x,y,{steps:3})
    await page.mouse.up({button})
  }
- await page.goto('http://localhost:5173/#exterior/northside')
+ await page.goto(base+'/#exterior/northside')
  await page.waitForSelector('#fly')
  assert.equal((await pose())[31],0)
  // A millimetre of motion at aerial scale should change only a few edge
@@ -65,7 +65,7 @@ try{
  assert.deepEqual(await pose(),orbit)
  await page.click('#compass')
  assert.equal(await page.textContent('#bearing'),'N 0°')
- await page.goto('http://localhost:5173/#exterior/northside')
+ await page.goto(base+'/#exterior/northside')
  await page.waitForSelector('#exteriorTools[data-preset=northside]')
  const prior=await pose()
  await page.mouse.dblclick(560,390)
@@ -136,7 +136,7 @@ try{
   const response=await route.fetch()
   await route.fulfill({response,body:await response.text()+'\nwindow.pose=()=>inspect.current.matrixWorld.elements.slice()\n'})
  })
- await p.goto('http://localhost:5173/#exterior/northside')
+ await p.goto(base+'/#exterior/northside')
  await p.waitForSelector('#flightStick')
  assert.deepEqual(await p.locator('body>canvas').evaluate(c=>[c.width,c.height]),[780,1600])
  const mobilePose=()=>p.evaluate(()=>window.pose())

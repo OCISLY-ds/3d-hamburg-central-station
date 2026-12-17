@@ -1,12 +1,12 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({hasTouch:true,viewport:{width:1100,height:740}})
  await page.addInitScript(()=>localStorage.setItem('hbf.language','en'))
  const errors=[]
  page.on('pageerror',err=>{errors.push(err.message);console.log(err.stack)})
- await page.goto('http://localhost:5173/#cutaway')
+ await page.goto(base+'/#cutaway')
  const result=await page.evaluate(async()=>{
    const {walkWorld}=await import('/walk-world.js')
    const {paths}=await import('/model.js')
@@ -257,7 +257,7 @@ try{
  await page.waitForTimeout(300)
  await page.screenshot({path:'/tmp/freePhone.jpg'})
  await page.click('#exitRoam')
- await page.goto('http://localhost:5173/#walk/p7/u3b')
+ await page.goto(base+'/#walk/p7/u3b')
  await page.click('#nextStop')
  const at=await page.inputValue('#distance')
  await page.click('#breakAway')
@@ -278,7 +278,7 @@ try{
  await page.click('#resume')
  assert.equal(await page.inputValue('#distance'),at)
  await page.click('#exitWalk')
- await page.goto('http://localhost:5173/#free/u1')
+ await page.goto(base+'/#free/u1')
  await page.waitForSelector('#spawn')
  assert.equal(await page.inputValue('#spawn'),'u1')
  assert.deepEqual(errors,[])

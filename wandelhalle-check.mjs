@@ -1,7 +1,7 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 import {passages} from './wandelhalle-plan.js'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  for(const [width,height] of [[1200,760],[390,800]]){
    const page=await browser.newPage({viewport:{width,height},hasTouch:width===390})
@@ -41,7 +41,7 @@ try{
        function reset(){`)
      await route.fulfill({response,body})
    })
-   await page.goto('http://localhost:5173/#cutaway')
+   await page.goto(base+'/#cutaway')
    for(const view of ['Exterior','Cutaway','Platforms','Transfers']){
      await page.click('[data-view='+view+']')
      await shot(view)
@@ -59,17 +59,17 @@ try{
      await shot('west-stairs-'+view)
      assert.deepEqual(hits,[0,0],view+' obstructs the west entrance vault')
    }
-   await page.goto('http://localhost:5173/#walk/west/east')
+   await page.goto(base+'/#walk/west/east')
    await page.waitForSelector('#distance')
    for(const at of [0,14,39,92,139]){
      await page.locator('#distance').evaluate((el,n)=>{el.value=n;el.dispatchEvent(new Event('input'))},at)
      await shot('walk'+at)
    }
-   await page.goto('http://localhost:5173/#walk/west/p13')
+   await page.goto(base+'/#walk/west/p13')
    await page.waitForFunction(()=>document.querySelector('#walkEnds').innerText.includes('13'))
    await page.locator('#distance').evaluate(el=>{el.value=33;el.dispatchEvent(new Event('input'))})
    await shot('walk-west-passage')
-   await page.goto('http://localhost:5173/#free/hall')
+   await page.goto(base+'/#free/hall')
    await page.waitForSelector('#spawn')
    for(const id of ['hall','west','east']){
      await page.selectOption('#spawn',id)

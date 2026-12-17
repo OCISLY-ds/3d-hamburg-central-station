@@ -1,4 +1,4 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 import {journey} from './journey.js'
 import {paths} from './model.js'
@@ -16,18 +16,18 @@ for(const a in paths.places)for(const b in paths.places)for(const mode of ['walk
  assert.ok(path.point(path.length).toArray().every((v,i)=>Math.abs(v-paths.nodes[b][i])<.001))
 }
 
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:980,height:660}})
  await page.addInitScript(()=>localStorage.setItem('hbf.language','en'))
  const errors=[]
  page.on('pageerror',err=>{errors.push(err.message);console.log(err.stack)})
  page.on('console',msg=>{if(msg.type()==='error')console.log(msg.text())})
- await page.goto('http://localhost:5173/#walk/p7/u3b')
+ await page.goto(base+'/#walk/p7/u3b')
  await page.waitForSelector('#distance',{timeout:8000})
  for(const route of process.argv.slice(2)){
    const [key,...stops]=route.split(':')
-   await page.goto('http://localhost:5173/#walk/'+key)
+   await page.goto(base+'/#walk/'+key)
    await page.waitForSelector('#distance')
    console.log(key,await page.innerText('#walkEnds'),await page.getAttribute('#distance','max'))
    for(const at of stops){
@@ -35,7 +35,7 @@ try{
      await page.screenshot({path:'/tmp/test-'+key.replaceAll('/','-')+'-'+at+'.jpg'})
    }
  }
- await page.goto('http://localhost:5173/#walk/p7/u3b')
+ await page.goto(base+'/#walk/p7/u3b')
  await page.waitForFunction(()=>document.querySelector('#walkEnds').innerText.includes('U3')&&document.querySelector('#walkEnds').innerText.includes('Gleis 7'))
  const distance=async()=>Number(await page.inputValue('#distance'))
  await page.click('#previousStop')

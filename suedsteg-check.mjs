@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import {moe,southBanks,southBank,southAisle} from './suedsteg-plan.js'
 import {station,paths} from './model.js'
 import {Scene,Raycaster,Vector3} from 'three'
@@ -36,7 +36,7 @@ assert.ok(paths.route('city','south').includes('cityInside'))
 assert.ok(!floor(moe.head-3,moe.z))
 assert.ok(floor(moe.head+.5,moe.z))
 const bank=southBank(11)
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  for(const [width,height] of [[1200,760],[390,800]]){
    const page=await browser.newPage({viewport:{width,height},hasTouch:width===390})
@@ -51,7 +51,7 @@ try{
        function reset(){`)
      await route.fulfill({response,body})
    })
-   await page.goto('http://localhost:5173/#free/moe')
+   await page.goto(base+'/#free/moe')
    await page.waitForSelector('#spawn')
    assert.equal(await page.inputValue('#spawn'),'moe')
    const pi=Math.PI

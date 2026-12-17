@@ -1,4 +1,4 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {decode} from './lod3.js'
@@ -23,7 +23,7 @@ for(const i of [-1,1])for(const j of [-1,1])for(const [a,b] of [[radius,halfFace
 }
 const extent=new Box3().setFromObject(southeast(false))
 assert.ok(Math.abs(extent.max.y-(Math.max(...roof.map(p=>p[1]))+frame.datum-8-14.75))<.1)
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1120,height:710}})
  const errors=[]
@@ -33,7 +33,7 @@ try{
    await page.waitForTimeout(150)
    await page.screenshot({path:'/tmp/se-'+label+'.jpg',quality:94,style:'#roam {visibility:hidden}'})
  }
- await page.goto('http://localhost:5173/#exterior/southeast')
+ await page.goto(base+'/#exterior/southeast')
  await page.waitForSelector('#exteriorTools[data-preset=southeast]',{timeout:8000})
  await shot('roof')
  await page.click('#entryWalk')
@@ -47,13 +47,13 @@ try{
  assert.ok(page.url().endsWith('#exterior/southeast'))
  await page.setViewportSize({width:390,height:844})
  await shot('phone')
- await page.goto('http://localhost:5173/#exterior/east')
+ await page.goto(base+'/#exterior/east')
  await page.waitForSelector('#exteriorTools[data-preset=east]')
- await page.goto('http://localhost:5173/#exterior/southeast')
+ await page.goto(base+'/#exterior/southeast')
  await page.waitForSelector('#exteriorTools[data-preset=southeast]')
  await page.click('#entryWalk')
  await shot('mobile')
- await page.goto('http://localhost:5173/#free/seflowers')
+ await page.goto(base+'/#free/seflowers')
  await page.waitForSelector('#spawn')
  await page.click('#exitRoam')
  assert.ok(page.url().endsWith('#exterior/southeast'))

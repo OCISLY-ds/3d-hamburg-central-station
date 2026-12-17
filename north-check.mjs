@@ -1,4 +1,4 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Scene,Matrix4,Vector3} from 'three'
@@ -89,7 +89,7 @@ assert.ok(masked>40000)
 console.log(pos.count,'terrain samples checked,',masked,'excluded')
 if(process.argv.includes('--geometry'))process.exit(0)
 
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const errors=[],page=await browser.newPage({viewport:{width:1180,height:760}})
  await page.addInitScript(()=>localStorage.setItem('hbf.language','en'))
@@ -100,7 +100,7 @@ try{
    await page.waitForTimeout(170)
    await page.screenshot({path:'/tmp/hbf-'+label+'.jpg',quality:94,style:'#roam {visibility:hidden}'})
  }
- const url='http://localhost:5173/#'
+ const url=base+'/#'
  for(const [focus,start,prefix,lod] of [
    ['northwest','nwArcade','nw','northwest'],
    ['northside','northFence','north','north'],
@@ -152,7 +152,7 @@ try{
  await page.click('[data-layer=overlay]')
  await page.setViewportSize({width:390,height:844})
  assert.equal(await page.getAttribute('[data-layer=overlay]','aria-pressed'),'true')
- await page.goto('http://localhost:5173/#exterior/northeastcorner')
+ await page.goto(base+'/#exterior/northeastcorner')
  await page.waitForSelector('#exteriorTools[data-preset=northeastcorner]')
  await shot('ne-phone')
  await page.click('#entryWalk')

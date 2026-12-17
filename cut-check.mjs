@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
-import {chromium} from 'playwright'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+import {launch,base} from './check-lib.mjs'
+const browser=await launch()
 try{
 const p=await browser.newPage()
 p.setDefaultTimeout(5500)
 const errors=[]
 p.on('pageerror',err=>errors.push(err.message))
-await p.goto('http://localhost:5173/#cutaway')
+await p.goto(base+'/#cutaway')
 for(const [width,height] of [[1150,770],[390,844]]){
  await p.setViewportSize({width,height})
  await p.click('[data-view=Cutaway]')

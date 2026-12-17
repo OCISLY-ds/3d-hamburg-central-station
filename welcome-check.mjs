@@ -1,6 +1,6 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  for(const [width,height] of [[1200,760],[390,800]]){
    const mobile=width===390
@@ -13,10 +13,10 @@ try{
    page.on('pageerror',e=>{errors.push(e.message);console.error(e)})
    const click=selector=>mobile?page.tap(selector):page.click(selector)
    const shot=name=>page.screenshot({path:'/tmp/welcome-'+width+'-'+name+'.jpg',quality:90})
-   await page.goto('http://localhost:5173/')
+   await page.goto(base+'/')
    await page.waitForSelector('#welcome[open]')
    await page.evaluate(()=>document.fonts.ready)
-   assert.deepEqual(fonts,['http://localhost:5173'])
+   assert.deepEqual(fonts,[new URL(base).origin])
    assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Pixelify Sans')&&f.status==='loaded')))
    const box=await page.locator('#welcome').boundingBox()
    assert.ok(Math.abs(box.x+box.width/2-width/2)<1)

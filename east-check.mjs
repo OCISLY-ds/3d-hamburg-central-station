@@ -1,6 +1,6 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1160,height:720}})
  const errors=[]
@@ -10,7 +10,7 @@ try{
    await page.waitForTimeout(200)
    await page.screenshot({path:'/tmp/east-'+label+'.jpg',quality:94,style:'#roam {visibility:hidden}'})
  }
- await page.goto('http://localhost:5173/#exterior/east')
+ await page.goto(base+'/#exterior/east')
  await page.waitForSelector('#exteriorTools[data-preset=east]')
  await shot('roof')
  await page.click('#entryWalk')
@@ -26,7 +26,7 @@ try{
  await page.uncheck('#works')
  await page.click('#settings')
  await shot('clear')
- await page.goto('http://localhost:5173/#free/eastbays')
+ await page.goto(base+'/#free/eastbays')
  await page.waitForSelector('#spawn')
  await shot('clear-bays')
  await page.click('#exitRoam')
@@ -35,9 +35,9 @@ try{
  await page.check('#works')
  await page.click('#settings')
  await shot('phone')
- await page.goto('http://localhost:5173/#exterior/northeast')
+ await page.goto(base+'/#exterior/northeast')
  await page.waitForSelector('#exteriorTools[data-preset=northeast]')
- await page.goto('http://localhost:5173/#exterior/east')
+ await page.goto(base+'/#exterior/east')
  await page.waitForSelector('#exteriorTools[data-preset=east]')
  await page.click('#entryWalk')
  assert.equal(await page.inputValue('#spawn'),'eastfront')

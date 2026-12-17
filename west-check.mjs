@@ -1,4 +1,4 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {decode} from './lod3.js'
@@ -62,7 +62,7 @@ for(let x=-64;x<=-38;x+=.5)for(let y=16.5;y<23.5;y+=.5){
 assert.deepEqual(paths.route('city','west'),['city','westDoor','westPlaza','westWalk','west'])
 assert.ok(paths.route('west','hall').includes('westInside'))
 assert.ok(paths.route('city','south').includes('cityInside'))
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1120,height:710}})
  const errors=[]
@@ -72,7 +72,7 @@ try{
    await page.waitForTimeout(150)
    await page.screenshot({path:'/tmp/west-'+label+'.jpg',quality:94,style:'#roam {visibility:hidden}'})
  }
- await page.goto('http://localhost:5173/#exterior/west')
+ await page.goto(base+'/#exterior/west')
  await page.waitForSelector('#exteriorTools[data-preset=west]',{timeout:8000})
  await shot('roof')
  await page.click('#entryWalk')
@@ -88,13 +88,13 @@ try{
  await shot('phone')
  const bounds=await page.locator('#exteriorTools').boundingBox()
  assert.ok(bounds.x>=0&&bounds.x+bounds.width<=390&&bounds.y+bounds.height<=844)
- await page.goto('http://localhost:5173/#exterior/east')
+ await page.goto(base+'/#exterior/east')
  await page.waitForSelector('#exteriorTools[data-preset=east]')
- await page.goto('http://localhost:5173/#exterior/west')
+ await page.goto(base+'/#exterior/west')
  await page.waitForSelector('#exteriorTools[data-preset=west]')
  await page.click('#entryWalk')
  await shot('mobile')
- await page.goto('http://localhost:5173/#free/westGate')
+ await page.goto(base+'/#free/westGate')
  await page.waitForSelector('#spawn')
  await page.click('#exitRoam')
  assert.ok(page.url().endsWith('#exterior/west'))

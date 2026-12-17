@@ -1,4 +1,4 @@
-import {chromium} from 'playwright'
+import {launch,base} from './check-lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {decode} from './lod3.js'
@@ -36,7 +36,7 @@ assert.equal(stats[0].polygons+stats[1].polygons,80657)
 assert.equal(stats[0].ids.length+stats[1].ids.length,443)
 assert.equal(stats[2].ids.length,22)
 assert.ok(stats[2].ids.every(id=>stats[1].ids.includes(id)))
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const browser=await launch()
 try{
  const page=await browser.newPage({viewport:{width:1200,height:840}})
  await page.addInitScript(()=>localStorage.setItem('hbf.language','en'))
@@ -48,10 +48,10 @@ try{
    await page.waitForTimeout(250)
    await page.screenshot({path:'/tmp/lod3-'+label+'.jpg',quality:94})
  }
- await page.goto('http://localhost:5173/#cutaway')
+ await page.goto(base+'/#cutaway')
  await page.waitForSelector('canvas')
  assert.equal(requests.length,0)
- await page.goto('http://localhost:5173/#exterior/lod3')
+ await page.goto(base+'/#exterior/lod3')
  await page.waitForSelector('#lodPanel[data-station="9"]',{timeout:8000})
  assert.equal(requests.length,1)
  await shot('station')
@@ -81,7 +81,7 @@ try{
  const gear=await page.locator('#settings').boundingBox()
  const credit=await page.locator('#lodCredit').boundingBox()
  assert.ok(credit.x>=gear.x+gear.width+10,'CityGML credits must clear the gear and its shadow')
- await page.goto('http://localhost:5173/#exterior/east')
+ await page.goto(base+'/#exterior/east')
  await page.waitForSelector('#exteriorTools[data-preset=east]')
  assert.equal(await page.isVisible('#lodPanel'),false)
  assert.equal(requests.length,2)
