@@ -10,6 +10,7 @@ Three.js station explorer built with Vite. Preserve the current UI unless the ta
 - DGM1 is unreliable beneath the station and bridges. Respect `terrain-grid.js` exclusions. Keep track beds, decks and tunnels at their modeled levels.
 - Edit the relevant façade module. Reuse `workshop.js` batching and shared roof edges. Check joins from above, below and street level.
 - Show businesses only as simple, unbranded storefronts that mark their location and footprint. Omit business names, logos, merchandise and shop interiors.
+  The PHILIPS sign on the south façade (`south.js`) is a deliberate exception as a well-known landmark. Keep it, and add no other brand signs.
 
 ## Interior layout
 

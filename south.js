@@ -97,8 +97,51 @@ function arch(shop,arc){
  }
 }
 
+// Hall-facing PHILIPS sign. The letters occupy about 111 × 21 pixels of
+// the 368 px glazed span in the view from the Wandelhalle (photo 122850).
+function philips({box,part}){
+ const scale=2*span/368
+ const polygon=points=>new T.Shape(points.map(([x,y])=>new T.Vector2(x,y)))
+ function p(x){
+   const shape=new T.Shape()
+   shape.moveTo(x,0).lineTo(x,20.6)
+   shape.bezierCurveTo(x+10,22,x+16.5,20.8,x+16.5,13.7)
+   shape.bezierCurveTo(x+16.5,8,x+12,5.6,x+5.5,6.2)
+   shape.lineTo(x+5.5,0)
+   const hole=new T.Path()
+   hole.moveTo(x+5.5,10.1).bezierCurveTo(x+9,9.7,x+11,10.7,x+11,13.6)
+   hole.bezierCurveTo(x+11,16.3,x+9.4,17.4,x+5.5,17)
+   shape.holes.push(hole)
+   return shape
+ }
+ const h=polygon([[19.5,0],[19.5,21],[25,21],[25,13],[31,13],[31,21],
+   [36.5,21],[36.5,0],[31,0],[31,8],[25,8],[25,0]])
+ const i=x=>polygon([[x,0],[x,21],[x+5.5,21],[x+5.5,0]])
+ const l=polygon([[52,0],[52,21],[57.5,21],[57.5,4.3],[64.5,4.3],[63.7,0]])
+ const s=new T.Shape()
+ s.moveTo(110,20.3).lineTo(109.5,16)
+ s.bezierCurveTo(106,17.5,102,17.4,102,15.4)
+ s.bezierCurveTo(102,12.4,111,13.3,111,6.5)
+ s.bezierCurveTo(111,.2,104,-1.4,96.5,.7).lineTo(97,5.2)
+ s.bezierCurveTo(101,3.5,105.5,3.6,105.5,5.9)
+ s.bezierCurveTo(105.5,9.1,96.5,8.1,96.5,15)
+ s.bezierCurveTo(96.5,20.7,103,22.3,110,20.3)
+
+ // Light only the inward faces. The metal backs show through the glass.
+ const letters=new T.ExtrudeGeometry([p(0),h,i(41.5),l,i(67),p(77),s],
+   {depth:.32,bevelEnabled:false,curveSegments:8})
+ const {normal}=letters.attributes,colors=[]
+ const blue=new T.Color(0x00b8ed),caseColor=new T.Color(iron)
+ for(let j=0;j<normal.count;j++)colors.push(...(normal.getZ(j)>.99?blue:caseColor))
+ letters.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ letters.translate(-55.5,-10.5,0).rotateY(Math.PI)
+ part(letters,[0,16.1,-1.75],[scale,scale,1],new T.MeshBasicMaterial({vertexColors:true,fog:false}))
+ for(const y of [15,17.3])box(0,y,-1.62,110*scale,.09,.26,steel)
+}
+
 function screen(shop){
  const {box,beam,pane}=shop
+ philips(shop)
  const pitch=2*span/22
  for(let i=0;i<22;i++){
    const x=(i-11)*pitch
