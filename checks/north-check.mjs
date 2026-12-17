@@ -142,10 +142,16 @@ try{
      assert.ok(b.x>=0&&b.x+b.width<=width+.5&&b.y+b.height<=844,selector+' overflows at '+width)
    }
    if(width<=740){
-     const bar=await page.locator('aside').boundingBox()
-     const credit=await page.locator('#lodCredit').boundingBox()
+     // Phones dock the tools on the right. The open menu must fit the screen
+     // and leave every dock button reachable; the credit clears gear and dock.
+     const apart=(a,b)=>a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y
      const menu=await page.locator('#settingsMenu').boundingBox()
-     assert.ok(menu.y+menu.height<=bar.y&&bar.y+bar.height<=credit.y,'CityGML controls overlap at '+width)
+     assert.ok(menu.x>=0&&menu.x+menu.width<=width&&menu.y>=0,'Settings menu overflows at '+width)
+     for(const button of await page.locator('aside button:visible').all())
+       assert.ok(apart(menu,await button.boundingBox()),'Settings menu covers the tool dock at '+width)
+     const credit=await page.locator('#lodCredit').boundingBox()
+     for(const selector of ['#settings','aside'])
+       assert.ok(apart(credit,await page.locator(selector).boundingBox()),'CityGML credit overlaps '+selector+' at '+width)
    }
    if(width===390)await shot('terrain-phone')
  }
