@@ -1,7 +1,7 @@
 import {launch,base} from './lib.mjs'
 import assert from 'node:assert/strict'
-import {journey} from '../journey.js'
-import {paths} from '../model.js'
+import {journey} from '../src/walk/journey.js'
+import {paths} from '../src/model.js'
 
 for(const a in paths.places)for(const b in paths.places)for(const mode of ['walk','lift']){
  const ids=paths.route(a,b,mode)

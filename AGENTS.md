@@ -2,6 +2,19 @@
 
 Three.js station explorer built with Vite. Preserve the current UI unless the task explicitly changes it. The model is illustrative and unsuitable for real-world navigation.
 
+## Layout
+
+- `src/main.js` runs the app and `src/model.js` assembles the station. Other modules sit in `src/` by area:
+  - `core/`: batching, materials, lighting and the registration frame.
+  - `plans/`: shared footprints, routes and stair openings.
+  - `exterior/`: façades, signs and street vehicles.
+  - `platforms/`: platforms, canopies, fittings and trains.
+  - `interior/`: halls, bridges and interchange.
+  - `city/`: CityGML, terrain and street data.
+  - `walk/`: walking worlds, collisions and routes.
+  - `ui/`: views, dialogs, language and input.
+- `checks/` holds the checks, `docs/` the notes, `scripts/` the data builds and `tools/` the photo registration and pixel-art generators. `public/` is served as is.
+
 ## Geometry
 
 - Work in metres. Y is up, rails are at Y=0, street and concourses at Y=8. +X points toward Kirchenallee and +Z toward Südsteg. `model.js` applies the 8 m offset to exterior groups. Check local transforms before placing geometry.

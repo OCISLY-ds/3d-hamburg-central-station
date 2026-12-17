@@ -2,12 +2,12 @@ import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Scene,Matrix4,Vector3} from 'three'
-import {station} from '../model.js'
-import {decode} from '../lod3.js'
-import {hallId,canopyId,frame} from '../lod3-frame.js'
-import {terrainGeometry} from '../terrain.js'
-import {excluded,grid} from '../terrain-grid.js'
-import {streetViews} from '../free-walk.js'
+import {station} from '../src/model.js'
+import {decode} from '../src/city/lod3.js'
+import {hallId,canopyId,frame} from '../src/core/lod3-frame.js'
+import {terrainGeometry} from '../src/city/terrain.js'
+import {excluded,grid} from '../src/core/terrain-grid.js'
+import {streetViews} from '../src/walk/free-walk.js'
 
 const read=name=>{
  const b=readFileSync(repo+'public/lod3/'+name)

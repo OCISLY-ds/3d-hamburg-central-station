@@ -2,9 +2,9 @@
 // model metres (see lod3-frame.js), with a render from the same camera so the
 // photo and model can be compared later without this tool.
 import * as T from 'three'
-import {walkWorld} from '../../walk-world.js'
-import {loadFrontages} from '../../frontages.js'
-import {paths} from '../../model.js'
+import {walkWorld} from '../../src/walk/walk-world.js'
+import {loadFrontages} from '../../src/city/frontages.js'
+import {paths} from '../../src/model.js'
 
 const $=q=>document.querySelector(q)
 const deg=T.MathUtils.radToDeg,rad=T.MathUtils.degToRad

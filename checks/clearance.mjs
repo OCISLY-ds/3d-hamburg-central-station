@@ -21,7 +21,7 @@ try{
      const {model,groups,paths,T}=window.stationTest
      let root=model
      if(mode==='Walk'){
-       const {walkWorld}=await import('/walk-world.js')
+       const {walkWorld}=await import('/src/walk/walk-world.js')
        const {scene,cars}=walkWorld()
        for(const {car} of cars)scene.remove(car)
        root=scene

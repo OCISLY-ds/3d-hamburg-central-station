@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,writeFileSync} from 'node:fs'
 import {ShapeUtils,Vector2,Vector3} from 'three'
-import {frame,stationIds} from '../lod3-frame.js'
+import {frame,stationIds} from '../src/core/lod3-frame.js'
 
 const source=process.argv[2]||'data/hauptbahnhof/hbf_lod3_2025_800m.gml'
 const rows=execFileSync('python3',['scripts/read_lod3.py',source],{maxBuffer:128*1024*1024,encoding:'utf8'}).trim().split('\n')

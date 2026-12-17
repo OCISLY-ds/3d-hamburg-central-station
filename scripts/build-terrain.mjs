@@ -1,8 +1,8 @@
 // Centimetres on the LGV pixel-centre grid, with the station and both
 // bridge decks excluded before writing the browser asset. No resampling.
 import {readFileSync,writeFileSync} from 'node:fs'
-import {frame} from '../lod3-frame.js'
-import {grid,excluded} from '../terrain-grid.js'
+import {frame} from '../src/core/lod3-frame.js'
+import {grid,excluded} from '../src/core/terrain-grid.js'
 
 const {x0,y0,size,missing}=grid
 const source=process.argv[2]||'data/hauptbahnhof/hbf_dgm1_2022_800m.xyz'

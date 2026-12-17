@@ -8,14 +8,14 @@ try{
  page.on('pageerror',err=>{errors.push(err.message);console.log(err.stack)})
  await page.goto(base+'/#cutaway')
  const result=await page.evaluate(async()=>{
-   const {walkWorld}=await import('/walk-world.js')
-   const {paths}=await import('/model.js')
-   const {navigation}=await import('/navigation.js')
+   const {walkWorld}=await import('/src/walk/walk-world.js')
+   const {paths}=await import('/src/model.js')
+   const {navigation}=await import('/src/walk/navigation.js')
    const {Vector3,Raycaster}=await import('/node_modules/three/build/three.module.js')
    const world=walkWorld()
    const nav=navigation(world),hits=[]
    // The additional street walls arrive after the initial navigation index.
-   const {loadFrontages}=await import('/frontages.js')
+   const {loadFrontages}=await import('/src/city/frontages.js')
    world.frontages=await loadFrontages()
    world.scene.add(world.frontages)
    if(!Array.from({length:101},(_,i)=>133+.1*i).some(x=>nav.blocked(x,8,38)))hits.push('missing district walls')
@@ -23,7 +23,7 @@ try{
    // check the entire street approach alongside the temporary fence.
    // The through route skirts the loading barrier, passes the three
    // central windows and turns south outside the glazed gallery.
-   const {hallPoint,flights,eastSteps,galleryY,hallLifts,passages,frontage,rear}=await import('/wandelhalle-plan.js')
+   const {hallPoint,flights,eastSteps,galleryY,hallLifts,passages,frontage,rear}=await import('/src/plans/wandelhalle-plan.js')
    const perimeter=[[-78,-77.2],[-78,-124],[-72,-129],[-55,-129],[-50,-123],
      [-28,-124.8],[0,-126.5],[19,-127.6],[25,-126.3],[35,-126.3],[57,-128],
      [82.4,-128],[82.4,-95.7],[82,-87.5],[67.8,-86.55],[57,-92]]
@@ -54,7 +54,7 @@ try{
        if(Math.hypot(feet.x-x,feet.z-z)>.12)hits.push(['street approach',x,z,feet.toArray()])
      }
    }
-   const {streetViews}=await import('/free-walk.js')
+   const {streetViews}=await import('/src/walk/free-walk.js')
    for(const {title,x,z} of Object.values(streetViews)){
      if(nav.blocked(x,8,z)||nav.floor(x,8,z)!==8)hits.push(['viewpoint',title])
    }
@@ -81,7 +81,7 @@ try{
    }
    // Follow each edge around the curves, including the long outdoor
    // ends beyond the route network. Ease inward where the tips taper.
-   const {platforms,samples,tunnelBank,suburbanBank}=await import('/platform-plan.js')
+   const {platforms,samples,tunnelBank,suburbanBank}=await import('/src/plans/platform-plan.js')
    // The S-Bahn shafts have through cars. Enter on the south side
    // at platform level and on the north side from the street deck.
    for(const [n,{lift:x,z}] of [[1,tunnelBank],[3,suburbanBank]]){

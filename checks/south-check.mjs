@@ -1,9 +1,9 @@
 import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode} from '../lod3.js'
-import {hallId} from '../lod3-frame.js'
-import {station} from '../model.js'
+import {decode} from '../src/city/lod3.js'
+import {hallId} from '../src/core/lod3-frame.js'
+import {station} from '../src/model.js'
 import {Scene,Vector3} from 'three'
 
 // Compare the built shell to the registered LGV south wall, including

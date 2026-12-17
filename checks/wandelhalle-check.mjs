@@ -1,6 +1,6 @@
 import {launch,base} from './lib.mjs'
 import assert from 'node:assert/strict'
-import {passages} from '../wandelhalle-plan.js'
+import {passages} from '../src/plans/wandelhalle-plan.js'
 const browser=await launch()
 try{
  for(const [width,height] of [[1200,760],[390,800]]){
@@ -16,7 +16,7 @@ try{
      const response=await route.fetch()
      await route.fulfill({response,body:await response.text()+`
        window.westStairs=async()=>{
-         const {hallPoint}=await import('/wandelhalle-plan.js')
+         const {hallPoint}=await import('/src/plans/wandelhalle-plan.js')
          const camera=inspect.current
          camera.position.set(...hallPoint(-51,0,10.5))
          camera.lookAt(...hallPoint(-32,0,15))
@@ -91,7 +91,7 @@ try{
      ...passages.map(([,,x],i)=>['exit'+i,x,8,24,i===0?-.47:.47,0])
    ]){
      await page.evaluate(async({x,y,z,yaw,tilt})=>{
-       const {hallPoint,hallAngle}=await import('/wandelhalle-plan.js')
+       const {hallPoint,hallAngle}=await import('/src/plans/wandelhalle-plan.js')
        window.hallPose(...hallPoint(x,z,y),yaw+hallAngle,tilt)
      },{x,y,z,yaw,tilt})
      await shot(label)

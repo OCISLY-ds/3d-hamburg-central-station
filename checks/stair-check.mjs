@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import {Scene,Raycaster,Vector3} from 'three'
-import {dammBanks,dammStair} from '../suedsteg-plan.js'
-import {hallBank} from '../wandelhalle-plan.js'
-import {station,paths,islands} from '../model.js'
+import {dammBanks,dammStair} from '../src/plans/suedsteg-plan.js'
+import {hallBank} from '../src/plans/wandelhalle-plan.js'
+import {station,paths,islands} from '../src/model.js'
 
 // Test the actual overview meshes, independently of the walkable floor model.
 const scene=new Scene()

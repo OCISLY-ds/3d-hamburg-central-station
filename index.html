@@ -86,11 +86,11 @@
 <footer><div id="info"></div><button id="walkTrack" hidden>Free walk</button></footer>
 <details><summary aria-label="About this model">i</summary><article><b>Hamburg Hauptbahnhof</b><p>No guarantee of 100% accuracy.</p><a href="https://www.bahnhof.de/downloads/station-plans/2514.pdf" target="_blank">DB station plan ↗</a><br><a href="https://db.info/hamburg-hbf/aufzuege" target="_blank">DB lift status ↗</a><br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><p>Surrounding buildings: LoD3 2025 · Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV) · <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener">DL-DE BY 2.0</a></p><p><b>Imprint</b><br>Yanik Recke<br>Große Brunnenstraße 46<br>22763 Hamburg<br><a href="mailto:recke.yanik@outlook.de">recke.yanik@outlook.de</a></p></article></details>
 <script type="module">
-import {loadingLanguage,t} from './language.js'
+import {loadingLanguage,t} from './src/ui/language.js'
 loadingLanguage()
 const loading=document.getElementById('loading')
 // Fetch immediately, but let the compositor start before synchronous model construction.
-import('./main.js').then(()=>loading.hidden=true,error=>{
+import('./src/main.js').then(()=>loading.hidden=true,error=>{
  loading.textContent=t('Could not load the station. Reload to try again.')
  console.error(error)
 })

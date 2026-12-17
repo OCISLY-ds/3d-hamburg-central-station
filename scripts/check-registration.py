@@ -14,9 +14,9 @@ import rasterio
 
 def model():
     cmd = """
-        import {frame} from './lod3-frame.js'
-        import {grid} from './terrain-grid.js'
-        import {paths} from './model.js'
+        import {frame} from './src/core/lod3-frame.js'
+        import {grid} from './src/core/terrain-grid.js'
+        import {paths} from './src/model.js'
         console.log(JSON.stringify({frame,grid,nodes:paths.nodes,edges:paths.edges}))
     """
     return json.loads(subprocess.check_output(['node', '--input-type=module', '-e', cmd]))
@@ -64,8 +64,8 @@ def check_osm(path, project):
     def close(a, b):
         assert dist(a, b) < .008, (a, b)
 
-    roads = json.loads(Path('streets.json').read_text())
-    context = json.loads(Path('street-context.json').read_text())
+    roads = json.loads(Path('src/city/streets.json').read_text())
+    context = json.loads(Path('src/city/street-context.json').read_text())
     for bridge, ring in context['bridges'].items():
         pts = points(int(bridge))
         assert len(pts) == len(ring)

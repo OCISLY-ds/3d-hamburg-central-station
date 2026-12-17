@@ -1,8 +1,8 @@
 import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode} from '../lod3.js'
-import {frame,stationIds,canopyId,ridgeLengths} from '../lod3-frame.js'
+import {decode} from '../src/city/lod3.js'
+import {frame,stationIds,canopyId,ridgeLengths} from '../src/core/lod3-frame.js'
 
 const stats=[]
 for(const name of ['station','district','frontages']){

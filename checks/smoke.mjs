@@ -1,4 +1,4 @@
-import {paths} from '../model.js'
+import {paths} from '../src/model.js'
 import {launch,base} from './lib.mjs'
 import assert from 'node:assert/strict'
 for(const a in paths.places)for(const b in paths.places){

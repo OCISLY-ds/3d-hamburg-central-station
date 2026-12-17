@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {motionFrames,movement} from '../motion.js'
+import {motionFrames,movement} from '../src/ui/motion.js'
 
 // The same sustained input should cover the same distance at different rates.
 function travel(hz){
