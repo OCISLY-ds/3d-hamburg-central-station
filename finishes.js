@@ -1,5 +1,8 @@
 import * as T from 'three'
 
+// Opal glass for lit fixtures. Batch them separately so they stay bright under the roof.
+export const opal=new T.MeshStandardMaterial({color:0xffe6b2,emissive:0xffcd80,emissiveIntensity:.88})
+
 // All textures are drawn locally. The photographs are visual references only.
 const cache=new Map()
 function paint(key,w,h,fn,Material=T.MeshBasicMaterial){

@@ -1,6 +1,5 @@
 import {moe,southBanks,southFront,southBack} from './suedsteg-plan.js'
-import {opal} from './sunset.js'
-import {board} from './finishes.js'
+import {board,opal} from './finishes.js'
 import {PlaneGeometry} from 'three'
 
 // IMG_8270, 8275–8284. A continuous dark fascia bridges the stair

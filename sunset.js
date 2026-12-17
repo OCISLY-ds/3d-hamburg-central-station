@@ -1,8 +1,6 @@
 import * as T from 'three'
 
 // Late sun from the southwest, shared by the model and eye-level views.
-// Batch lit fixtures separately so they stay bright under the roof.
-export const opal=new T.MeshStandardMaterial({color:0xffe6b2,emissive:0xffcd80,emissiveIntensity:.88})
 export const direction=new T.Vector3(-.9,.26,.44).normalize()
 export function sunset(scene,walking=false){
  const fill=new T.HemisphereLight(0xffede5,0xa7b0dc,1.66)

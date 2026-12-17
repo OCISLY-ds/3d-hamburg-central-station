@@ -1,8 +1,7 @@
 import {sheetMetal} from './facade.js'
 import * as T from 'three'
 import {workshop} from './workshop.js'
-import {opal} from './sunset.js'
-import {board} from './finishes.js'
+import {board,opal} from './finishes.js'
 import {hallBank,upperRooms,balcony,balconyRail,hallLifts,liftHalfWidth,frontage,rear,liftRecess,passageLength,flights,galleryLink,galleryFloor,galleryVoids,galleryY as upper,hallAngle,hallPoint,passages} from './wandelhalle-plan.js'
 
 const iron=0x32383e,brass=0xb59664,stone=0xe6dac4,metal=0x92979a

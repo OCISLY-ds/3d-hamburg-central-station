@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {graphics} from './signs.js'
+import {opal} from './finishes.js'
 import {workshop} from './workshop.js'
-import {opal} from './sunset.js'
 import {hallPoint,hallRect,frontage,galleryY,eastSteps,hallAngle} from './wandelhalle-plan.js'
 
 // Illustrative fit of images/map-highlighted/wandelhalle-north-east-entries-layout
