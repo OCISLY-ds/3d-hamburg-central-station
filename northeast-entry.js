@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {graphics} from './east.js'
+import {graphics} from './signs.js'
 import {workshop} from './workshop.js'
 import {opal} from './sunset.js'
 import {hallPoint,hallRect,frontage,galleryY,eastSteps,hallAngle} from './wandelhalle-plan.js'

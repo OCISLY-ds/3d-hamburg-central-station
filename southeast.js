@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {workshop} from './workshop.js'
-import {graphics} from './east.js'
+import {graphics} from './signs.js'
 import {southEdge} from './suedsteg-plan.js'
 
 // LGV DEHHALKAJ0000zCm and DEHHALKAJ00059c8 in the shared station frame.

@@ -4,7 +4,7 @@ import {workshop} from './workshop.js'
 import {section,masonry,sash,cap} from './masonry.js'
 import {sheetMetal,limestone} from './facade.js'
 import {serviceWing,endGable,rolled} from './north-wing.js'
-import {graphics} from './east.js'
+import {graphics} from './signs.js'
 import {bike} from './southeast.js'
 
 const iron=0x343a3e,zinc=0x737572,stone=0xaf9a81,cream=0xe6e1d7,bronze=0x595450

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {workshop} from './workshop.js'
-import {graphics} from './east.js'
+import {graphics} from './signs.js'
 import {bike} from './southeast.js'
 import {limestone} from './facade.js'
 import {northwestWing} from './north-wing.js'

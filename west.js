@@ -3,7 +3,7 @@ import * as T from 'three'
 import {workshop,mid} from './workshop.js'
 import {sheetMetal,limestone} from './facade.js'
 import {section,masonry,sash,arcade,cap,clock,clockCrown} from './masonry.js'
-import {graphics} from './east.js'
+import {graphics} from './signs.js'
 import {bike} from './southeast.js'
 
 // Viewed from Steintorwall, local X runs south, local Z projects west.

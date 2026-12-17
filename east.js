@@ -4,6 +4,7 @@ import {ridgeLengths} from './lod3-frame.js'
 import * as T from 'three'
 import {glazedVaults} from './northeast.js'
 import {workshop} from './workshop.js'
+import {graphics} from './signs.js'
 
 // Looking west from Kirchenallee, south is on the left. All heights here are
 // above street level. The first bay is registered to the existing S1/2 deck.
@@ -15,34 +16,6 @@ const dark=0x23282c,blue=0x183059,red=0xb9302e,white=0xe6e1d6
 const rod=new T.CylinderGeometry(1,1,1,16),globe=new T.SphereGeometry(1,12,8)
 const pi=Math.PI
 const cyl=(shop,x,y,z,r,h,c)=>shop.part(rod,[x,y,z],[r,h,r],c)
-
-// Face signs toward the street. Text is drawn locally, including the small
-// advertising panels, so the model needs no image files or remote assets.
-export function graphics({root,part}){
- const cube=new T.BoxGeometry()
- const materials=new Map()
- return (x,y,z,w,h,text,bg=blue,fg=0xffffff,angle=pi/2)=>{
-   part(cube,[x,y,z],[w,h,.09],bg,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),angle))
-   if(typeof document==='undefined')return
-   const key=[text,w,h,bg,fg].join('/')
-   if(!materials.has(key)){
-     const canvas=document.createElement('canvas')
-     canvas.height=128;canvas.width=Math.ceil(128*w/h)
-     const g=canvas.getContext('2d')
-     g.fillStyle='#'+new T.Color(bg).getHexString()
-     g.fillRect(0,0,canvas.width,128)
-     g.fillStyle='#'+new T.Color(fg).getHexString()
-     g.font='bold 92px Arial, sans-serif'
-     g.textAlign='center';g.textBaseline='middle'
-     g.fillText(text,canvas.width/2,69,canvas.width*.9)
-     const map=new T.CanvasTexture(canvas)
-     map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
-     materials.set(key,new T.MeshBasicMaterial({map}))
-   }
-   const m=new T.Mesh(new T.PlaneGeometry(w,h),materials.get(key))
-   m.position.set(x+.063*Math.sin(angle),y,z+.063*Math.cos(angle));m.rotation.y=angle;root.add(m)
- }
-}
 
 // High iron windows follow the pointed section of the transverse roofs.
 // Use the same profile to terminate every glazing bar at the archivolt.

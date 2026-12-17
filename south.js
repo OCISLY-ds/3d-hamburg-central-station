@@ -2,7 +2,7 @@ import {dammBanks} from './suedsteg-plan.js'
 import {sheetMetal,face,limestone} from './facade.js'
 import * as T from 'three'
 import {workshop} from './workshop.js'
-import {graphics} from './east.js'
+import {graphics} from './signs.js'
 
 // LGV DEHHALKAJ0000zKy, street datum. The bridge is skew to the roof
 // lantern. Local u runs east along the wall, v south over the roadway.
