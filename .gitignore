@@ -4,7 +4,7 @@ dist/
 
 # Source geodata: 1.7 GB incl. a 174 MB zip, over GitHub's 100 MB file limit.
 # Only the derived files in public/lod3/ are needed at runtime.
-# See DATA-SOURCES.md for how to obtain and clip them.
+# See docs/DATA-SOURCES.md for how to obtain and clip them.
 data/
 /hbf_lod3_2025_800m.gml
 

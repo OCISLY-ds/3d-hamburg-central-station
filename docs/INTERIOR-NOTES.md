@@ -14,7 +14,7 @@ Use the three local screenshots under `images/map-highlighted/` as follows.
 
 ## Rail level
 
-Follow the −1 plan along each island before comparing the two ends of an access on EG. `platform-plan.js` records the width changes, outer ends, enclosed pavilion footprints and the 27 section positions. The [platform references and dimensions](README.md#rail-platforms) distinguish the DB lengths, OSM alignment and CityGML roof points from the fitted geometry.
+Follow the −1 plan along each island before comparing the two ends of an access on EG. `platform-plan.js` records the width changes, outer ends, enclosed pavilion footprints and the 27 section positions. The [platform references and dimensions](../README.md#rail-platforms) distinguish the DB lengths, OSM alignment and CityGML roof points from the fitted geometry.
 
 - On 7/8 the fixed and moving stairs north of the lift lead straight into the Wandelhalle. The main Nordsteg bank is a second connection. On 11/12 the Nordsteg stairs have an escalator on each side.
 - The front and rear Südsteg landings follow the skew of the crosswalk. On the rear row the fixed stair is west of the escalator for 3/4, 11/12 and 13/14, east for 7/8. Only the fixed stair serves the rear of 5/6. The two S-Bahn transfer stairways go below the platform under the rear banks. Check the walking surface and the thicker slab separately here.

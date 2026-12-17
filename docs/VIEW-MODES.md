@@ -13,4 +13,4 @@ If simpler navigation becomes a priority, test one **Station** tab with a persis
 
 - All 11 platform destinations opened from each view. All five entrance markers matched the walking camera position. The visible-mesh check covered 383 route segments per scene in Exterior, Cutaway and walking.
 - The deck supports, clearances and continuation of the U1 lift lobby are illustrative estimates. This model cannot establish real-world accessibility.
-- A separate 320 px layout issue also occurs on the original commit. With CityGML settings open, the panel partly covers the zoom controls. `north-check.mjs` fails its layout assertion there. The north geometry check passes. The UI was left unchanged.
+- A separate 320 px layout issue also occurs on the original commit. With CityGML settings open, the panel partly covers the zoom controls. `checks/north-check.mjs` fails its layout assertion there. The north geometry check passes. The UI was left unchanged.
