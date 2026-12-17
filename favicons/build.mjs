@@ -1,7 +1,7 @@
 // Builds the Hamburg Hbf favicon set.
 //   node favicons/build.mjs
 // also refreshes the app's public/ assets: logo.svg, wordmark.svg, favicon.svg/.ico (Pixel Day 32)
-// and apple-touch-icon.png
+// apple-touch-icon.png and og-image.png (1200×630 link preview)
 // 1. writes the pixel-art SVGs into favicons/src/
 // 2. rasterises every SVG in src/ to PNGs (16, 32, 48, 64, 180, 512) + a favicon.ico (16/32/48)
 // 3. writes favicons/index.html, a self-contained preview sheet
@@ -274,6 +274,30 @@ for (const file of files) {
   writeFileSync(join(out, name, 'favicon.ico'), ico([16, 32, 48].map((size) => ({ size, data: pngs[size] }))));
   variants.push({ name, svg });
 }
+
+// link-preview image (og:image): the 48 px logo at 12× on a 1200×630 card, its sky,
+// horizon and pavement bands carried out to the edges so the scene reads as one panorama
+const og = { w: 1200, h: 630, scale: 12 };
+const ogB64 = await page.evaluate(async ({ svg, w, h, scale, bands }) => {
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  const n = document.createElement('canvas');
+  n.width = n.height = 48;
+  n.getContext('2d').drawImage(img, 0, 0, 48, 48);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const x0 = (w - 48 * scale) / 2, y0 = Math.round((h - 48 * scale) / 2);
+  for (const [row, colour] of bands) { ctx.fillStyle = colour; ctx.fillRect(0, y0 + row * scale, w, h); }
+  ctx.fillStyle = bands[0][1]; ctx.fillRect(0, 0, w, y0);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(n, x0, y0, 48 * scale, 48 * scale);
+  return c.toDataURL('image/png').split(',')[1];
+}, {
+  svg: readFileSync(join(src, 'pixel-logo-48.svg'), 'utf8'), ...og,
+  bands: [[0, logoPalette.B], [24, logoPalette.b], [44, logoPalette.p], [45, logoPalette.P]],
+});
 await browser.close();
 
 // ---------- app assets (served from public/) ----------
@@ -285,4 +309,5 @@ const fav = join(out, 'pixel-day-32');
 writeFileSync(join(pub, 'favicon.svg'), readFileSync(join(fav, 'pixel-day-32.svg')));
 writeFileSync(join(pub, 'favicon.ico'), readFileSync(join(fav, 'favicon.ico')));
 writeFileSync(join(pub, 'apple-touch-icon.png'), readFileSync(join(fav, 'pixel-day-32-180.png')));
+writeFileSync(join(pub, 'og-image.png'), Buffer.from(ogB64, 'base64'));
 console.log(`built ${variants.length} variants → ${out}`);
