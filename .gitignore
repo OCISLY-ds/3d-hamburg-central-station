@@ -8,6 +8,9 @@ dist/
 data/
 /hbf_lod3_2025_800m.gml
 
+# GDAL writes a schema cache next to any GML it reads
+*.gfs
+
 # Reference photos (162 MB), used only while modelling, never loaded by the app
 images/
 
