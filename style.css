@@ -43,7 +43,8 @@ select{display:block;width:100%;border:0;background:transparent;font:bold 14px A
 @media(max-width:400px){nav button{padding:0 5px;font-size:11px}}
 #options #follow:not([aria-pressed=true]){background:#185bf1;color:white}
 #follow:disabled{opacity:.42;cursor:default}
-.walking :is(header,aside,footer,.pin){display:none}
+.walking :is(header,aside,footer,.pin,#toolsTab){display:none}
+#toolsTab{display:none}
 .walking canvas{cursor:grab}
 .walking canvas:active{cursor:grabbing}
 .walkTop,.walkBottom{position:fixed;z-index:3;left:50%;transform:translateX(-50%);background:#fffffff7;border-radius:20px;box-shadow:0 6px 26px #0f233e36;padding:13px 18px;width:min(495px,94vw)}
@@ -205,7 +206,12 @@ aside button{width:100%}
  .brand>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  nav{max-width:calc(100vw - 85px)}
  nav button{padding:0 clamp(3px,calc(5vw - 13px),9px)}
- aside,body.routing aside{flex-direction:column;right:12px;top:48%;bottom:auto;transform:translateY(-50%);max-height:calc(100dvh - 210px);overflow-y:auto}
+ aside,body.routing aside{flex-direction:column;left:max(12px,env(safe-area-inset-left));right:auto;width:52px;top:48%;bottom:auto;transform:translateY(-50%);max-height:calc(100dvh - 210px);overflow-y:auto}
+ aside.folded{transform:translate(calc(-100% - 24px),-50%);visibility:hidden}
+ #toolsTab{display:grid;position:fixed;z-index:2;top:48%;left:calc(max(12px,env(safe-area-inset-left)) + 66px);transform:translateY(-50%);width:24px;min-width:24px;height:56px;padding:0}
+ aside.folded+#toolsTab{left:env(safe-area-inset-left)}
+ aside.folded+#toolsTab svg{transform:scaleX(-1)}
+ #toolsTab svg{width:18px}
  aside button{flex-shrink:0}
  details{inset:auto auto max(18px,env(safe-area-inset-bottom)) 50%;transform:translateX(-50%);z-index:6}
  article{top:auto;bottom:52px;left:50%;transform:translateX(-50%)}
@@ -218,6 +224,11 @@ aside button{width:100%}
 @media(pointer:coarse),(max-width:740px){
  .walking details{inset:50% max(12px,env(safe-area-inset-right)) auto auto;transform:translateY(-50%)}
  .walking article{inset:50% calc(100% + 8px) auto auto;transform:translateY(-50%);max-width:calc(100vw - 82px)}
+}
+@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+ aside{transition:transform .2s ease-out,visibility 0s}
+ aside.folded{transition:transform .2s ease-in,visibility 0s .2s}
+ #toolsTab{transition:left .2s ease-out}
 }
 #loading:not([hidden]) ~ *{visibility:hidden}
 #loading{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:14px}
@@ -290,9 +301,9 @@ summary{font:bold 18px var(--mono)}
 #entryWalk{color:var(--blue)}
 
 /* secondary buttons and fields */
-:is(#welcomeLanguage,#settingsRow button,#swap,#options button:not([aria-pressed=true]),.walkTop button,.playback button,#recenter,#fly,#movePad button,#roamTools button,#speed,#lodBar select){
+:is(#welcomeLanguage,#settingsRow button,#swap,#options button:not([aria-pressed=true]),.walkTop button,.playback button,#recenter,#fly,#movePad button,#roamTools button,#speed,#toolsTab,#lodBar select){
  background:var(--paper-2);color:var(--ink);border-radius:0;box-shadow:var(--bevel-soft)}
-:is(#welcomeLanguage,#settingsRow button,#swap,#options button:not([aria-pressed=true]),.walkTop button,.playback button,#recenter,#fly,#movePad button,#roamTools button):hover{background:var(--glass-l)}
+:is(#welcomeLanguage,#settingsRow button,#swap,#options button:not([aria-pressed=true]),.walkTop button,.playback button,#recenter,#fly,#movePad button,#roamTools button,#toolsTab):hover{background:var(--glass-l)}
 :is(#swap,.walkTop button,.playback button,#recenter,#movePad button,#roamTools button):active{box-shadow:var(--bevel-in)}
 
 /* primary buttons */
@@ -302,6 +313,7 @@ summary{font:bold 18px var(--mono)}
 :is(#play,#breakAway,#resume,#liftChoices button,#walkTrack):active{box-shadow:var(--bevel-in)}
 #roamTools button,#walkTrack{box-shadow:var(--bevel),4px 4px 0 #2b242633}
 #settings{color:var(--ink)}
+#tools+#toolsTab{box-shadow:var(--bevel-soft),var(--frame),var(--drop)}
 
 /* route step chips */
 #changes button{background:color-mix(in srgb,var(--color) 13%,var(--paper));border-radius:0;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--color) 45%,transparent)}

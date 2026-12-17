@@ -67,7 +67,7 @@
 <button id="sprint" aria-pressed="false">Sprint</button></div>
 <div id="walkStick" class="thumbstick" role="group" aria-label="Drag to walk"><span></span></div>
 </div>
-<aside>
+<aside id="tools">
 <button id="compass" aria-label="Align to grid north">
  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M20 2v3m0 30v3M2 20h3m30 0h3"/>
  <g id="needle"><path fill="#d84437" d="M20 5l6 16-6-3-6 3Z"/><path fill="#637b96" d="M20 35l6-14-6 3-6-3Z"/></g></svg>
@@ -76,6 +76,7 @@
 <button id="fly" aria-pressed="true" title="Switch to View (F)"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8-8-2Zm8 2L21 3"/></svg><svg hidden viewBox="0 0 24 24"><path d="M4 3l16 10-7 1 4 7-3 1-4-7-5 5Z"/></svg><span>Fly</span></button>
 <button id="entryWalk" title="Street level" aria-label="Street level"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-2 4 5 4 1M12 7l-2 7 5 3 1 5M10 14l-2 5-4 3"/></svg></button>
 <button title="Reset view"  id="home"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><circle cx="12" cy="12" r="3"/></svg></button><button title="Zoom in" id="plus">+</button><button title="Zoom out" id="minus">−</button></aside>
+<button id="toolsTab" aria-controls="tools" aria-expanded="true" aria-label="Map tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
 <div id="flightHelp" hidden>
  <div id="flightPad">
   <div id="flightStick" class="thumbstick" role="group" aria-label="Drag to fly"><span></span></div>

@@ -343,6 +343,15 @@ function followLink(){
  }
 }
 window.addEventListener('hashchange',followLink)
+// On phones the side tools fold away to the left behind a tab.
+const tools=document.getElementById('tools'),toolsTab=document.getElementById('toolsTab')
+function foldTools(folded){
+ tools.classList.toggle('folded',folded)
+ toolsTab.setAttribute('aria-expanded',String(!folded))
+ try{localStorage.setItem('hbf.tools',folded?'folded':'open')}catch{}
+}
+try{if(localStorage.getItem('hbf.tools')==='folded')foldTools(true)}catch{}
+toolsTab.addEventListener('click',()=>foldTools(!tools.classList.contains('folded')))
 localize()
 resize();followLink()
 welcome(()=>{
