@@ -1,10 +1,10 @@
 // Builds the Hamburg Hbf favicon set.
-//   node favicons/build.mjs
+//   node tools/favicons/build.mjs
 // also refreshes the app's public/ assets: logo.svg, wordmark.svg, favicon.svg/.ico (Pixel Day 32)
 // apple-touch-icon.png and og-image.png (1200×630 link preview)
-// 1. writes the pixel-art SVGs into favicons/src/
+// 1. writes the pixel-art SVGs into tools/favicons/src/
 // 2. rasterises every SVG in src/ to PNGs (16, 32, 48, 64, 180, 512) + a favicon.ico (16/32/48)
-// 3. writes favicons/index.html, a self-contained preview sheet
+// 3. writes tools/favicons/index.html, a self-contained preview sheet
 import { harbor } from "./harbor.mjs";
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
@@ -301,7 +301,7 @@ const ogB64 = await page.evaluate(async ({ svg, w, h, scale, bands }) => {
 await browser.close();
 
 // ---------- app assets (served from public/) ----------
-const pub = join(here, '..', 'public');
+const pub = join(here, '..', '..', 'public');
 for (const [name,svg] of Object.entries(harbor(pixelSvg))) writeFileSync(join(pub, name + ".svg"), svg);
 writeFileSync(join(pub, 'logo.svg'), readFileSync(join(src, 'pixel-logo-48.svg')));
 writeFileSync(join(pub, 'wordmark.svg'), wordmark('Hamburg Hbf', '#2b2426', '#d9b47a'));

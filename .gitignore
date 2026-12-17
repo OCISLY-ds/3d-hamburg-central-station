@@ -18,7 +18,7 @@ images/
 tools/photo-register/renders/
 
 # Favicon generator previews; the shipped icons live in public/
-favicons/out/
+tools/favicons/out/
 
 # Local and OS files
 .DS_Store
