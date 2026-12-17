@@ -1,6 +1,6 @@
 # Exterior and Cutaway
 
-**Keep both views for now.** They now share the platforms, stairs, lifts and underground connections. Switching at a fixed camera position is useful for seeing how a street entrance lines up with a platform.
+**Keep both views for now.** They share the platforms, stairs, lifts and underground connections. Switching at a fixed camera position is useful for seeing how a street entrance lines up with a platform.
 
 - **Exterior** helps you recognise the street, tower and entrances. From above, the east forecourt naturally hides tracks 1/2. Fly beneath it or use the pedestrian button and select a starting platform.
 - **Cutaway** exposes tracks 1/2 and the U-Bahn approaches while retaining the southeast tower, glazed arcade and stair landings as landmarks. The five transit labels open Free walk at platform level.
@@ -11,6 +11,6 @@ If simpler navigation becomes a priority, test one **Station** tab with a persis
 
 ## Verification and limits
 
-- All 11 platform destinations opened from each view. All five entrance markers matched the walking camera position. The visible-mesh check covered 383 route segments per scene in Exterior, Cutaway and walking.
+- All 11 platform destinations opened from each view. All five entrance markers matched the walking camera position. `node checks/clearance.mjs` checked 515 route edges in each of the Exterior, Cutaway and walking scenes.
 - The deck supports, clearances and continuation of the U1 lift lobby are illustrative estimates. This model cannot establish real-world accessibility.
-- A separate 320 px layout issue also occurs on the original commit. With CityGML settings open, the panel partly covers the zoom controls. `checks/north-check.mjs` fails its layout assertion there. The north geometry check passes. The UI was left unchanged.
+- The CityGML settings menu fits at 320 px wide. `node checks/north-check.mjs` verifies that the menu leaves the dock buttons accessible at 320×844 and 390×844. At 320×568 and 360×640 the open menu still covers zoom and fullscreen controls. Close the menu with the gear to use them.
