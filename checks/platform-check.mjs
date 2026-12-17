@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict'
+import {repo} from './lib.mjs'
 import {readFileSync} from 'node:fs'
-import {decode} from './lod3.js'
-import {trackSection,railHalfHead,railOffset,railSamples} from './platforms.js'
-import {platformRoofs} from './platform-canopies.js'
+import {decode} from '../lod3.js'
+import {trackSection,railHalfHead,railOffset,railSamples} from '../platforms.js'
+import {platformRoofs} from '../platform-canopies.js'
 import {Box3,Matrix4,Scene,Triangle,Vector3} from 'three'
-import {platforms,lines,samples,sectors,junctions} from './platform-plan.js'
-import {consists} from './rolling-stock.js'
-import {station,paths} from './model.js'
-import {contains} from './walk-world.js'
-import {dammBanks} from './suedsteg-plan.js'
-import {hallBank} from './wandelhalle-plan.js'
+import {platforms,lines,samples,sectors,junctions} from '../platform-plan.js'
+import {consists} from '../rolling-stock.js'
+import {station,paths} from '../model.js'
+import {contains} from '../walk-world.js'
+import {dammBanks} from '../suedsteg-plan.js'
+import {hallBank} from '../wandelhalle-plan.js'
 
 // Independent reference values from DB InfraGO and the −1 plan.
 const dimensions=[[1,221,.96],[3,278,.96],[5,442,.76],[7,605,.76],[11,477,.76],[13,438,.76]]
@@ -82,7 +83,7 @@ for(const [n,line] of lines){
 // The city model includes the old southern canopy starts underneath
 // the bridge. Only test surveyed points retained beyond the new cut.
 {
- const data=readFileSync('public/lod3/district.bin')
+ const data=readFileSync(repo+'public/lod3/district.bin')
  const {mesh,meta,keys}=decode(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),true)
  const position=mesh.geometry.attributes.position
  for(const {id,n,sections} of platformRoofs){

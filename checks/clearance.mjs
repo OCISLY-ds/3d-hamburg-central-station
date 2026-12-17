@@ -1,4 +1,4 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base} from './lib.mjs'
 import assert from 'node:assert/strict'
 
 // Test the visible meshes, including instanced furniture, independently

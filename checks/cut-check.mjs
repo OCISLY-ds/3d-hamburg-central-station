@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {launch,base} from './check-lib.mjs'
+import {launch,base} from './lib.mjs'
 const browser=await launch()
 try{
 const p=await browser.newPage()

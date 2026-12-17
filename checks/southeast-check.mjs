@@ -1,13 +1,13 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode} from './lod3.js'
-import {frame} from './lod3-frame.js'
-import {southeast,towerFrame} from './southeast.js'
+import {decode} from '../lod3.js'
+import {frame} from '../lod3-frame.js'
+import {southeast,towerFrame} from '../southeast.js'
 import {Box3} from 'three'
 
 // Compare the upper walls to the LGV eaves, independent of site furniture.
-const raw=readFileSync('public/lod3/station.bin')
+const raw=readFileSync(repo+'public/lod3/station.bin')
 const {mesh,keys,meta}=decode(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength))
 const positions=mesh.geometry.attributes.position
 const roof=[]

@@ -1,16 +1,16 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Scene,Matrix4,Vector3} from 'three'
-import {station} from './model.js'
-import {decode} from './lod3.js'
-import {hallId,canopyId,frame} from './lod3-frame.js'
-import {terrainGeometry} from './terrain.js'
-import {excluded,grid} from './terrain-grid.js'
-import {streetViews} from './free-walk.js'
+import {station} from '../model.js'
+import {decode} from '../lod3.js'
+import {hallId,canopyId,frame} from '../lod3-frame.js'
+import {terrainGeometry} from '../terrain.js'
+import {excluded,grid} from '../terrain-grid.js'
+import {streetViews} from '../free-walk.js'
 
 const read=name=>{
- const b=readFileSync('public/lod3/'+name)
+ const b=readFileSync(repo+'public/lod3/'+name)
  return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)
 }
 const {mesh,meta,keys}=decode(read('station.bin'))

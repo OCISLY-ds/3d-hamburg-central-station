@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import {launch,base} from './check-lib.mjs'
-import {moe,southBanks,southBank,southAisle} from './suedsteg-plan.js'
-import {station,paths} from './model.js'
+import {launch,base} from './lib.mjs'
+import {moe,southBanks,southBank,southAisle} from '../suedsteg-plan.js'
+import {station,paths} from '../model.js'
 import {Scene,Raycaster,Vector3} from 'three'
 
 // Test the displayed overview independently of free walking. Include

@@ -1,13 +1,13 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode} from './lod3.js'
-import {hallId} from './lod3-frame.js'
-import {station,paths} from './model.js'
+import {decode} from '../lod3.js'
+import {hallId} from '../lod3-frame.js'
+import {station,paths} from '../model.js'
 import {Scene,Vector3,Raycaster} from 'three'
 
 // Check the actual masonry and roof corners against the registered hall.
-const raw=readFileSync('public/lod3/station.bin')
+const raw=readFileSync(repo+'public/lod3/station.bin')
 const {mesh,keys,meta}=decode(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength))
 const pos=mesh.geometry.attributes.position
 const {westFront,southFront}=station(new Scene())

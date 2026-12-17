@@ -1,5 +1,5 @@
-import {paths} from './model.js'
-import {launch,base} from './check-lib.mjs'
+import {paths} from '../model.js'
+import {launch,base} from './lib.mjs'
 import assert from 'node:assert/strict'
 for(const a in paths.places)for(const b in paths.places){
  const ids=paths.route(a,b)

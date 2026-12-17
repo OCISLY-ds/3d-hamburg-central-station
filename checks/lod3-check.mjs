@@ -1,12 +1,12 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode} from './lod3.js'
-import {frame,stationIds,canopyId,ridgeLengths} from './lod3-frame.js'
+import {decode} from '../lod3.js'
+import {frame,stationIds,canopyId,ridgeLengths} from '../lod3-frame.js'
 
 const stats=[]
 for(const name of ['station','district','frontages']){
- const data=readFileSync('public/lod3/'+name+'.bin')
+ const data=readFileSync(repo+'public/lod3/'+name+'.bin')
  const {meta,mesh,keys}=decode(data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength),name!=='station')
  const geo=mesh.geometry
  geo.computeBoundingBox()

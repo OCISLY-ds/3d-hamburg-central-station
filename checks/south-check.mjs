@@ -1,14 +1,14 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base,repo} from './lib.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {decode} from './lod3.js'
-import {hallId} from './lod3-frame.js'
-import {station} from './model.js'
+import {decode} from '../lod3.js'
+import {hallId} from '../lod3-frame.js'
+import {station} from '../model.js'
 import {Scene,Vector3} from 'three'
 
 // Compare the built shell to the registered LGV south wall, including
 // the two spring points, both shoulders and the slightly asymmetric crown.
-const raw=readFileSync('public/lod3/station.bin')
+const raw=readFileSync(repo+'public/lod3/station.bin')
 const {mesh,keys,meta}=decode(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength))
 const pos=mesh.geometry.attributes.position
 const {southFront}=station(new Scene())

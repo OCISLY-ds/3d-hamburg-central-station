@@ -1,6 +1,6 @@
-import {launch,base} from './check-lib.mjs'
+import {launch,base} from './lib.mjs'
 import assert from 'node:assert/strict'
-import {passages} from './wandelhalle-plan.js'
+import {passages} from '../wandelhalle-plan.js'
 const browser=await launch()
 try{
  for(const [width,height] of [[1200,760],[390,800]]){
