@@ -52,7 +52,30 @@
         <button id="welcomeLanguage"></button>
       </div>
       <p id="welcomeText"><span></span><span aria-hidden="true"></span></p>
-      <button id="advance" autofocus></button>
+      <div class="welcomeBottom">
+        <small id="welcomeCredit">
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener"
+            >© OpenStreetMap contributors</a
+          >
+          ·
+          <a
+            href="https://suche.transparenz.hamburg.de/dataset/3d-gebaeudemodell-lod3-0-hh-hamburg-untexturiert5"
+            target="_blank"
+            rel="noopener"
+            >LGV Hamburg</a
+          >
+          (<a
+            href="https://www.govdata.de/dl-de/by-2-0"
+            target="_blank"
+            rel="noopener"
+            >DL-DE BY 2.0</a
+          >, <span>data modified</span>)
+        </small>
+        <button id="advance" autofocus></button>
+      </div>
     </dialog>
     <header>
       <div class="brand">
@@ -134,16 +157,25 @@
     <div id="lodPanel" hidden>
       <div id="lodNote" role="status"></div>
       <div id="lodCredit">
-        LoD3 2025 · DGM1 2022 · Freie und Hansestadt Hamburg, Landesbetrieb
-        Geoinformation und Vermessung (LGV) ·
+        <a
+          href="https://suche.transparenz.hamburg.de/dataset/3d-gebaeudemodell-lod3-0-hh-hamburg-untexturiert5"
+          target="_blank"
+          rel="noopener"
+          >LoD3 2025</a
+        >
+        · DGM1 2022 · Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation
+        und Vermessung (LGV) ·
         <a
           href="https://www.govdata.de/dl-de/by-2-0"
           target="_blank"
           rel="noopener"
           >DL-DE BY 2.0</a
         >
-        ·
-        <a href="https://www.openstreetmap.org/copyright"
+        (<span>data modified</span>) ·
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
           >© OpenStreetMap contributors</a
         >
       </div>
@@ -307,25 +339,46 @@
       <summary aria-label="About this model">i</summary>
       <article>
         <b>Hamburg Hauptbahnhof</b>
-        <p>No guarantee of 100% accuracy.</p>
+        <p>Unofficial model, not affiliated with DB, HVV or Philips. No guarantee of 100% accuracy.</p>
         <a
           href="https://www.bahnhof.de/downloads/station-plans/2514.pdf"
           target="_blank"
+          rel="noopener"
           >DB station plan ↗</a
-        ><br /><a href="https://db.info/hamburg-hbf/aufzuege" target="_blank"
+        ><br /><a
+          href="https://db.info/hamburg-hbf/aufzuege"
+          target="_blank"
+          rel="noopener"
           >DB lift status ↗</a
-        ><br /><a href="https://www.openstreetmap.org/copyright"
+        ><br /><a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
           >© OpenStreetMap contributors</a
         >
+        (<a
+          href="https://opendatacommons.org/licenses/odbl/1-0/"
+          target="_blank"
+          rel="noopener"
+          >ODbL 1.0</a
+        >)
         <p>
-          Surrounding buildings: LoD3 2025 · Freie und Hansestadt Hamburg,
-          Landesbetrieb Geoinformation und Vermessung (LGV) ·
+          <span>Building geometry:</span>
+          <a
+            href="https://suche.transparenz.hamburg.de/dataset/3d-gebaeudemodell-lod3-0-hh-hamburg-untexturiert5"
+            target="_blank"
+            rel="noopener"
+            >LoD3 2025</a
+          >
+          · Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und
+          Vermessung (LGV) ·
           <a
             href="https://www.govdata.de/dl-de/by-2-0"
             target="_blank"
             rel="noopener"
             >DL-DE BY 2.0</a
           >
+          (<span>data modified</span>)
         </p>
         <p>
           <b>Imprint</b><br />Yanik Recke<br />Große Brunnenstraße 46<br />22763
