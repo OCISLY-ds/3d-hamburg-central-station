@@ -54,6 +54,20 @@ try {
       await page.textContent("#welcomeText span:first-child"),
       / GitHub verfügbar\.$/,
     );
+    assert.equal(await page.textContent("#welcomeText a"), "GitHub");
+    assert.equal(
+      await page.getAttribute("#welcomeText a", "href"),
+      "https://github.com/yanik-recke/3d-hamburg-central-station",
+    );
+    assert.equal(await page.getAttribute("#welcomeText a", "target"), "_blank");
+    assert.ok(
+      await page.evaluate(() => {
+        const a = document.querySelector("#welcomeText a");
+        a.addEventListener("click", (e) => e.preventDefault(), { once: true });
+        a.click();
+        return document.getElementById("welcome").open;
+      }),
+    );
     await shot("intro");
     await click("#welcomeLanguage");
     assert.equal(await page.getAttribute("html", "lang"), "en");
@@ -62,6 +76,12 @@ try {
       await page.textContent("#welcomeText span:first-child"),
       /available on GitHub\.$/,
     );
+    assert.equal(await page.textContent("#welcomeText a"), "GitHub");
+    assert.equal(
+      await page.getAttribute("#welcomeText a", "href"),
+      "https://github.com/yanik-recke/3d-hamburg-central-station",
+    );
+    await shot("intro-en");
     await click("#advance");
     await shot("exterior");
     await page.reload();
